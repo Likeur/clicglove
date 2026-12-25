@@ -4,7 +4,7 @@
 
 A Chrome extension that records a tab and turns it into a demo: it zooms in on your clicks, replaces the cursor with a cartoon one and shows your camera in a bubble. Nothing leaves your computer.
 
-![The Clicglove editor](store/en/1-editor.png)
+[![A real demo made with Clicglove: the camera moves from side by side to a bubble, a column, then full screen](docs/video/demo.webp)](https://likeur.github.io/clicglove/)
 
 ## Highlights
 
@@ -39,6 +39,8 @@ Nothing is recorded during a pause: no picture, voice or clicks. The editor star
 ## Editing
 
 The editor opens when recording stops and remembers your work.
+
+![The Clicglove editor: preview, layouts, backdrops and timeline](docs/images/editor.webp)
 
 - `Space` plays, `C` splits, `S` starts a scene, `Z` adds a zoom, `Delete` removes or restores the selection.
 - `←` `→` move one frame, or one second with `Shift`. `⌘Z` / `Ctrl+Z` undoes, and redoes with `Shift`.

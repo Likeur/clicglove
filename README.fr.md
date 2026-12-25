@@ -4,7 +4,7 @@
 
 Une extension Chrome qui filme un onglet et en fait une démo : elle zoome sur tes clics, remplace le curseur par un curseur cartoon et montre ta caméra dans une bulle. Rien ne quitte ton ordinateur.
 
-![L'éditeur de Clicglove](store/fr/1-editor.png)
+[![Une vraie démo faite avec Clicglove : la caméra passe du côte à côte à une bulle, une colonne, puis en plein écran](docs/video/demo.webp)](https://likeur.github.io/clicglove/fr/)
 
 ## Points forts
 
@@ -39,6 +39,8 @@ Rien n'est enregistré en pause : ni l'image, ni ta voix, ni tes clics. L'édite
 ## Montage
 
 L'éditeur s'ouvre à la fin de l'enregistrement et retient ton travail.
+
+![L'éditeur de Clicglove : aperçu, dispositions, fonds et ligne de temps](docs/images/editor.webp)
 
 - `Espace` lit, `C` coupe, `S` ouvre une scène, `Z` ajoute un zoom, `Suppr` supprime ou rétablit la sélection.
 - `←` `→` avancent d'une image, ou d'une seconde avec `Maj`. `⌘Z` / `Ctrl+Z` annule, et rétablit avec `Maj`.
