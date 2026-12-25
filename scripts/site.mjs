@@ -26,6 +26,16 @@ function page(language) {
   const t = (en, fr) => (language === 'fr' ? fr : en);
   const base = t('', '../');
   // L'empreinte change avec le fichier : un navigateur ne mélange jamais une page neuve et de vieux styles.
+  const questions = [
+    [t('Is it really free?', 'C’est vraiment gratuit ?'), t('Yes. There is no paid version, account, watermark or time limit, and the code is open under the MIT license.', 'Oui. Il n’y a ni version payante, ni compte, ni filigrane, ni limite de durée, et le code est ouvert, sous licence MIT.')],
+    [t('Which browsers does it work in?', 'Ça marche dans quels navigateurs ?'), t('Chrome 116 or later, on a computer. Other browsers built on Chromium, such as Edge or Brave, may work, but we haven’t tested them. Firefox and Safari don’t.', 'Dans Chrome 116 ou plus récent, sur ordinateur. D’autres navigateurs basés sur Chromium, comme Edge ou Brave, peuvent marcher, mais nous ne les avons pas testés. Firefox et Safari, non.')],
+    [t('Can I record my whole screen?', 'Je peux filmer tout mon écran ?'), t('No, Clicglove records one Chrome tab. That is how it knows where you click and which cursor to draw.', 'Non, Clicglove filme un onglet de Chrome. C’est ce qui lui permet de savoir où tu cliques et quel curseur dessiner.')],
+    [t('Does it record sound?', 'Est-ce que le son est enregistré ?'), t('Your microphone, if you turn it on. The sound of the tab is not recorded.', 'Ton micro, si tu l’actives. Le son de l’onglet n’est pas enregistré.')],
+    [t('Where do my videos go?', 'Où vont mes vidéos ?'), t('They stay on your computer. Clicglove keeps only the latest recording, so save your video as an MP4 before starting another.', 'Elles restent sur ton ordinateur. Clicglove ne garde que le dernier enregistrement : sauvegarde ta vidéo en MP4 avant d’en commencer une autre.')],
+    [t('How big are the files?', 'Quelle taille font les fichiers ?'), t('About 115 MB for three minutes in Smooth, at 60 frames per second. Light runs at 30 and takes about half the space.', 'Environ 115 Mo pour trois minutes en Fluide, à 60 images par seconde. Légère passe à 30 et prend environ deux fois moins de place.')],
+    [t('Why does it ask for access to all sites?', 'Pourquoi demander l’accès à tous les sites ?'), t('To keep following your mouse when you move to another site, or over an embedded video. It is optional: you can say no, or remove it later in Chrome’s settings.', 'Pour continuer à suivre ta souris quand tu changes de site, ou au-dessus d’une vidéo intégrée. C’est facultatif : tu peux refuser, ou le retirer plus tard dans les réglages de Chrome.')],
+    [t('Can I change the zooms afterwards?', 'Je peux changer les zooms après coup ?'), t('Yes. In the editor you can move, resize, add or remove them. The cursor is the one thing you can’t change after recording.', 'Oui. Dans l’éditeur, tu peux les déplacer, les allonger, en ajouter ou en supprimer. Seul le curseur ne se change plus après l’enregistrement.')],
+  ];
   const asset = (path) => `${base}${path}?v=${createHash('sha256').update(readFileSync(docs + path)).digest('hex').slice(0, 8)}`;
   const url = HOME + t('', 'fr/');
   const title = t('Clicglove: tab recordings that zoom themselves', 'Clicglove : des démos qui zooment toutes seules');
@@ -69,8 +79,9 @@ function page(language) {
   <nav aria-label="${t('Main', 'Principale')}">
     <a class="wide" href="#editor">${t('Editor', 'Montage')}</a>
     <a class="wide" href="#privacy">${t('Privacy', 'Confidentialité')}</a>
+    <a class="wide" href="#faq">FAQ</a>
     <a href="${REPO}">GitHub</a>
-    <a href="${t('fr/', '../')}" lang="${t('fr', 'en')}" hreflang="${t('fr', 'en')}">${t('Français', 'English')}</a>
+    <span class="tongue" role="group" aria-label="${t('Language', 'Langue')}"><a href="${t('./', '../')}" lang="en" hreflang="en" aria-label="English"${t(' aria-current="page"', '')}>EN</a><a href="${t('fr/', './')}" lang="fr" hreflang="fr" aria-label="Français"${t('', ' aria-current="page"')}>FR</a></span>
   </nav>
 </header>
 <main id="top">
@@ -155,18 +166,17 @@ function page(language) {
   <div>
     <h2>${t('Put the glove on', 'Enfile le gant')}</h2>
     <ol>${steps.map(([name, text]) => `<li><h3>${name}</h3><p>${text}</p></li>`).join('')}</ol>
-    <h3>${t('Good to know', 'Bon à savoir')}</h3>
-    <ul>
-      <li>${t('Clicglove needs Chrome 116 or later, on a computer.', 'Il faut Chrome 116 ou plus récent, sur ordinateur.')}</li>
-      <li>${t('Only your microphone is recorded, not the sound of the tab.', "Seul ton micro est enregistré, pas le son de l'onglet.")}</li>
-      <li>${t('Only the latest recording is kept, so save your video before starting another.', 'Seul le dernier enregistrement est gardé : enregistre ta vidéo avant d’en commencer une autre.')}</li>
-      <li>${t('To follow the mouse from one site to another, or over an embedded video, Clicglove asks for access to all sites. You can say no.', "Pour suivre la souris d'un site à l'autre, ou sur une vidéo intégrée, Clicglove demande l'accès à tous les sites. Tu peux refuser.")}</li>
-    </ul>
   </div>
+</section>
+
+<section class="band faq" id="faq">
+  <h2>${t('Questions, answered', 'Tes questions, nos réponses')}</h2>
+  <div>${questions.map(([question, answer], index) => `<details name="faq"${index ? '' : ' open'}><summary>${question.replace(' ?', '&nbsp;?')}</summary><p>${answer.replace(' :', '&nbsp;:')}</p></details>`).join('')}</div>
 </section>
 </main>
 <footer class="band">
   <span>${t('Clicglove, free and open source', 'Clicglove, gratuit et open source')}</span>
+  <span class="love">Created with <span role="img" aria-label="love">❤️</span> by <a href="https://likeur.xyz">Likeur</a></span>
   <nav aria-label="${t('Footer', 'Pied de page')}"><a href="${REPO}">GitHub</a><a href="${REPO}/issues">${t('Report a problem', 'Signaler un problème')}</a><a href="${REPO}/blob/main/LICENSE">${t('MIT license', 'Licence MIT')}</a></nav>
 </footer>
 <script src="${asset('cursor.js')}"></script>

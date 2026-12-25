@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#f6b45f">
 <link rel="icon" href="images/icon.png?v=caca85a5">
 <link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=06ea9f34">
+<link rel="stylesheet" href="style.css?v=dc45554d">
 </head>
 <body>
 <header class="band top">
@@ -26,8 +26,9 @@
   <nav aria-label="Main">
     <a class="wide" href="#editor">Editor</a>
     <a class="wide" href="#privacy">Privacy</a>
+    <a class="wide" href="#faq">FAQ</a>
     <a href="https://github.com/Likeur/clicglove">GitHub</a>
-    <a href="fr/" lang="fr" hreflang="fr">Français</a>
+    <span class="tongue" role="group" aria-label="Language"><a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="fr/" lang="fr" hreflang="fr" aria-label="Français">FR</a></span>
   </nav>
 </header>
 <main id="top">
@@ -118,21 +119,20 @@
   <div>
     <h2>Put the glove on</h2>
     <ol><li><h3>Download</h3><p>Get <a href="https://github.com/Likeur/clicglove/archive/refs/heads/main.zip">the ZIP from GitHub</a> and unzip it.</p></li><li><h3>Load it in Chrome</h3><p>Go to <code>chrome://extensions</code>, turn on developer mode, click “Load unpacked” and pick the <code>extension</code> folder.</p></li><li><h3>Record</h3><p>On any website, click the Clicglove icon, then “Record this tab”. Click the icon again to stop: the editor opens.</p></li></ol>
-    <h3>Good to know</h3>
-    <ul>
-      <li>Clicglove needs Chrome 116 or later, on a computer.</li>
-      <li>Only your microphone is recorded, not the sound of the tab.</li>
-      <li>Only the latest recording is kept, so save your video before starting another.</li>
-      <li>To follow the mouse from one site to another, or over an embedded video, Clicglove asks for access to all sites. You can say no.</li>
-    </ul>
   </div>
+</section>
+
+<section class="band faq" id="faq">
+  <h2>Questions, answered</h2>
+  <div><details name="faq" open><summary>Is it really free?</summary><p>Yes. There is no paid version, account, watermark or time limit, and the code is open under the MIT license.</p></details><details name="faq"><summary>Which browsers does it work in?</summary><p>Chrome 116 or later, on a computer. Other browsers built on Chromium, such as Edge or Brave, may work, but we haven’t tested them. Firefox and Safari don’t.</p></details><details name="faq"><summary>Can I record my whole screen?</summary><p>No, Clicglove records one Chrome tab. That is how it knows where you click and which cursor to draw.</p></details><details name="faq"><summary>Does it record sound?</summary><p>Your microphone, if you turn it on. The sound of the tab is not recorded.</p></details><details name="faq"><summary>Where do my videos go?</summary><p>They stay on your computer. Clicglove keeps only the latest recording, so save your video as an MP4 before starting another.</p></details><details name="faq"><summary>How big are the files?</summary><p>About 115 MB for three minutes in Smooth, at 60 frames per second. Light runs at 30 and takes about half the space.</p></details><details name="faq"><summary>Why does it ask for access to all sites?</summary><p>To keep following your mouse when you move to another site, or over an embedded video. It is optional: you can say no, or remove it later in Chrome’s settings.</p></details><details name="faq"><summary>Can I change the zooms afterwards?</summary><p>Yes. In the editor you can move, resize, add or remove them. The cursor is the one thing you can’t change after recording.</p></details></div>
 </section>
 </main>
 <footer class="band">
   <span>Clicglove, free and open source</span>
+  <span class="love">Created with <span role="img" aria-label="love">❤️</span> by <a href="https://likeur.xyz">Likeur</a></span>
   <nav aria-label="Footer"><a href="https://github.com/Likeur/clicglove">GitHub</a><a href="https://github.com/Likeur/clicglove/issues">Report a problem</a><a href="https://github.com/Likeur/clicglove/blob/main/LICENSE">MIT license</a></nav>
 </footer>
 <script src="cursor.js?v=98af0359"></script>
-<script src="site.js?v=90e09593"></script>
+<script src="site.js?v=62fd0ff8"></script>
 </body>
 </html>

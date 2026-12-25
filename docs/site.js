@@ -80,7 +80,7 @@
         });
       });
     }, { rootMargin: '0px 0px -10% 0px' });
-    for (const item of document.querySelectorAll('main section:not(.hero) :is(.say > *, .demo, .three li, #shapes li, #frame, .privacy p, .install h2, .install h3, .install ol li, .install ul li)')) {
+    for (const item of document.querySelectorAll('main section:not(.hero) :is(.say > *, .demo, .three li, #shapes li, #frame, .privacy p, .install h2, .install ol li, .faq h2, .faq details)')) {
       if (item.closest('li') !== item && item.closest('li')) continue;
       if (item.getBoundingClientRect().top < innerHeight) continue;
       item.classList.add('wait');
