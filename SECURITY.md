@@ -6,7 +6,7 @@ Only the latest version of Clicglove receives security fixes.
 
 ## Reporting a vulnerability
 
-Please don't describe a vulnerability in a public issue. Contact the maintainer privately through [likeur.xyz](https://likeur.xyz), with:
+Please don't describe a vulnerability in a public issue. [Report it privately on GitHub](https://github.com/Likeur/clicglove/security/advisories/new) instead: only the maintainer can read it. Include:
 
 - the version of Clicglove and of Chrome;
 - the steps to reproduce the problem;
