@@ -44,6 +44,10 @@ Il n'y a rien à compiler : `extension/` est l'extension. Les commentaires du co
 - `npm run icons` et `npm run images` redessinent les icônes et les images de la fiche.
 - `npm run site` recrée le site dans `docs/`, dans les deux langues. Son style et son script se modifient directement là.
 
+## Contribuer
+
+Idées, bugs et pull requests sont les bienvenus : voir [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais). Les changements sont dans le [changelog](CHANGELOG.md).
+
 ## Licence
 
 [MIT](LICENSE). `extension/vendor/` contient [Mediabunny](https://mediabunny.dev) 1.66.8, non modifié, sous [MPL-2.0](extension/vendor/mediabunny.LICENSE).

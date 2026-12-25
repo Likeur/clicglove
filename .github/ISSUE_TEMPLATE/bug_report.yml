@@ -1,0 +1,59 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Please check that your screenshots and videos don't show anything private.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Tell us what you expected too.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a website
+        2. Start recording with the camera on
+        3. …
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Starting a recording
+        - While recording
+        - Cursor or zooms
+        - Camera or microphone
+        - Editor
+        - Exported video
+        - Website
+        - Somewhere else
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Clicglove version
+      description: Shown on the Clicglove card in chrome://extensions
+      placeholder: 1.1.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Browser and system
+      placeholder: Chrome 140, macOS 26
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: The page you recorded, a screenshot, a video or an error message.

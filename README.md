@@ -44,6 +44,10 @@ There is no build step: `extension/` is the extension.
 - `npm run icons` and `npm run images` redraw the icons and the store images.
 - `npm run site` rebuilds the website in `docs/` in both languages. Its styles and script are edited there directly.
 
+## Contributing
+
+Ideas, bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in the [changelog](CHANGELOG.md).
+
 ## Licence
 
 [MIT](LICENSE). `extension/vendor/` contains [Mediabunny](https://mediabunny.dev) 1.66.8, unmodified, under [MPL-2.0](extension/vendor/mediabunny.LICENSE).
