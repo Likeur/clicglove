@@ -16,8 +16,10 @@ Une extension Chrome qui filme un onglet et en fait une démo : elle zoome sur t
 
 L'éditeur s'ouvre à la fin de l'enregistrement et retient ton travail.
 
-- `Espace` lit, `C` coupe, `Z` ajoute un zoom, `Suppr` supprime ou rétablit la sélection.
+- `Espace` lit, `C` coupe, `S` ouvre une scène, `Z` ajoute un zoom, `Suppr` supprime ou rétablit la sélection.
 - `←` `→` avancent d'une image, ou d'une seconde avec `Maj`. `⌘Z` / `Ctrl+Z` annule, et rétablit avec `Maj`.
+- `1` à `6` changent la disposition de la scène sous la tête de lecture. La bulle se glisse aussi d'un coin à l'autre dans l'aperçu.
+- À côté de « Créer la vidéo », choisis Fluide (60 images par seconde) ou Légère (30, deux fois moins lourde).
 - Glisse les bords clairs pour rogner, un bloc violet pour déplacer un zoom, ses bords pour changer sa durée.
 
 ## Limites connues
@@ -38,6 +40,7 @@ Il n'y a rien à compiler : `extension/` est l'extension. Les commentaires du co
 - `npm install`, puis `npm test`. Les tests pilotent un vrai Chromium ; `CHROME=/chemin/vers/chrome` en choisit un autre.
 - `npm run pack` crée dans `dist/` le paquet pour le Chrome Web Store.
 - `npm run icons` et `npm run images` redessinent les icônes et les images de la fiche.
+- `npm run site` recrée le site dans `docs/`, dans les deux langues. Son style et son script se modifient directement là.
 
 ## Licence
 

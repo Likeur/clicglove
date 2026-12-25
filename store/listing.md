@@ -14,7 +14,8 @@ Make a clear product demo without a video editor. Clicglove records a tab, then 
 
 • Automatic zooms: the frame moves in when you click and follows the mouse.
 • Cartoon cursor: a big gloved hand that points, grabs and resizes, so people see what you do.
-• Camera bubble: round, square or rectangular, in the corner you choose.
+• Your camera: in a bubble, side by side with the page, or full screen. Change it from scene to scene, with smooth transitions.
+• 18 backgrounds and four margin sizes.
 • Your voice, recorded in sync.
 • Simple editor: trim, cut, add or adjust zooms, with a live preview.
 • MP4 export, with no watermark, account or time limit.
@@ -37,7 +38,8 @@ Fais une démo claire sans logiciel de montage. Clicglove filme un onglet, puis 
 
 • Zooms automatiques : le cadre se rapproche quand tu cliques et suit la souris.
 • Curseur cartoon : une grande main gantée qui pointe, attrape et redimensionne, pour qu'on voie bien ce que tu fais.
-• Caméra en bulle : ronde, carrée ou rectangulaire, dans le coin de ton choix.
+• Ta caméra : en bulle, à côté de la page ou en plein écran. Change d'une scène à l'autre, avec une transition douce.
+• 18 fonds et quatre tailles de marge.
 • Ta voix, enregistrée en même temps.
 • Montage simple : rogner, couper, ajouter ou régler les zooms, avec aperçu en direct.
 • Export en MP4, sans filigrane, sans compte et sans limite de durée.

@@ -314,6 +314,59 @@ try {
     await result.click('#redo'); await result.click('#undo');
     check('zoom supprimé, annulé, rétabli', without === count - 1 && undone === count && (await stored()).zooms.length === count);
 
+    // Scènes : une nouvelle à la tête de lecture, réglée sans toucher la première.
+    await result.mouse.click(...(await spot('.ruler', 9 / total)));
+    await result.keyboard.press('s');
+    await result.click('#layout label:nth-child(2)');
+    edits = await stored();
+    check('scène ajoutée et disposée', edits.scenes.length === 2 && edits.scenes[0].layout === 'bubble' && edits.scenes[1].layout === 'side' && Math.abs(edits.scenes[1].start - 9) < 0.05, JSON.stringify(edits.scenes));
+    await result.screenshot({ path: `${out}editeur-scenes.png` });
+    await result.keyboard.press('5');
+    check('disposition choisie au clavier', (await stored()).scenes[1].layout === 'camera');
+    await result.click('#undo');
+    await pull(await spot('[data-scene]:not([data-scene=s0]) .handle'), perSecond);
+    edits = await stored();
+    check('scène déplacée à la souris', Math.abs(edits.scenes[1].start - 10) < 0.1 && edits.scenes[1].layout === 'side', JSON.stringify(edits.scenes[1]));
+    await result.click('#backdrop label:nth-child(6)');
+    await result.click('#margin label:nth-child(4)');
+    edits = await stored();
+    check('fond et marge choisis', edits.look.backdrop === 'aurora' && edits.look.margin === 0.1, JSON.stringify(edits.look));
+    // La bulle se glisse d'un coin à l'autre dans l'image.
+    await result.mouse.click(...(await spot('.ruler', 3 / total)));
+    const image = await result.$eval('#canvas', (e) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; });
+    await result.mouse.move(image[0] + image[2] - image[3] * 0.17, image[1] + image[3] * 0.83); await result.mouse.down();
+    await result.mouse.move(image[0] + 60, image[1] + 60, { steps: 8 }); await result.mouse.up();
+    edits = await stored();
+    check('bulle glissée dans un autre coin', edits.scenes[0].corner === 'top-left' && edits.scenes[1].corner === 'bottom-right', JSON.stringify(edits.scenes[0]));
+    await result.screenshot({ path: `${out}editeur-glisse.png` });
+    await result.click('#undo');
+    // Après un choix à la souris, le clavier commande encore la lecture.
+    await result.click('#shape label:nth-child(1)');
+    await result.keyboard.press(' ');
+    check('Espace lit après un choix', await result.$eval('#play', (e) => e.textContent) === 'Pause');
+    await result.keyboard.press(' ');
+
+    // Saut dans la vidéo : jamais d'image noire en attendant la bonne.
+    const dark = await result.evaluate(async () => {
+      const canvas = document.querySelector('#canvas');
+      const ruler = document.querySelector('.ruler').getBoundingClientRect();
+      const small = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+      let count = 0;
+      for (let i = 0; i < 90; i += 1) {
+        if (i % 6 === 0) {
+          const at = { bubbles: true, button: 0, clientX: ruler.left + ruler.width * (0.1 + ((i * 7) % 80) / 100), clientY: ruler.top + 5 };
+          document.querySelector('.ruler').dispatchEvent(new PointerEvent('pointerdown', at));
+          dispatchEvent(new PointerEvent('pointerup', at));
+        }
+        await new Promise(requestAnimationFrame);
+        small.drawImage(canvas, canvas.width * 0.3, canvas.height * 0.25, canvas.width * 0.1, canvas.height * 0.1, 0, 0, 1, 1);
+        const [r, g, b] = small.getImageData(0, 0, 1, 1).data;
+        if (r + g + b < 30) count += 1;
+      }
+      return count;
+    });
+    check('aucun éclair noir en sautant', dark === 0, dark);
+
     // Lecture : elle saute le passage supprimé et avance à la bonne vitesse.
     await result.mouse.click(...(await spot('.ruler', 5 / total)));
     await result.keyboard.press(' ');
@@ -346,6 +399,15 @@ try {
     await result.waitForFunction(() => document.querySelector('#progress').value > 0, { timeout });
     await result.click('#close');
     check('export annulable', await result.$eval('#making', (e) => !e.open));
+  }
+  // Un cas par fluidité.
+  const heavy = await result.$eval('#size', (e) => parseFloat(e.textContent.replace(/\D+/, '')));
+  if (!granted) {
+    await result.click('#rate input[value="30"]');
+    await result.reload();
+    await result.waitForFunction(() => document.body.dataset.ready, { timeout });
+    const kept = await result.evaluate(() => [document.querySelector('#rate input:checked').value, parseFloat(document.querySelector('#size').textContent.replace(/\D+/, ''))]);
+    check('vidéo légère choisie, retenue et deux fois plus petite', kept[0] === '30' && Math.abs(kept[1] - heavy / 2) <= 1, `${heavy} → ${kept[1]} Mo`);
   }
   await result.click('#export');
   await result.waitForFunction(() => ['ready', 'failed'].includes(document.querySelector('#making').dataset.state), { timeout: 40000 });
@@ -440,9 +502,11 @@ try {
       sound = sample.timestamp + sample.duration;
       sample.close();
     }
-    return { camera: project.camera, mic: project.mic, warnings: project.warnings, dropped: project.dropped, screenGap: project.screenGap, duration: await video.computeDuration(), sound, peak };
+    return { camera: project.camera, mic: project.mic, warnings: project.warnings, dropped: project.dropped, screenGap: project.screenGap, duration: await video.computeDuration(), fps: (await video.computePacketStats()).averagePacketRate, bitrate: ((await load('final.mp4')).size * 8) / (await video.computeDuration()), sound, peak };
   });
   console.log(JSON.stringify(final));
+  check('fluidité demandée', Math.abs(final.fps - (granted ? 60 : 30)) < 0.5, final.fps);
+  check('débit contenu', final.bitrate < (granted ? 5.5e6 : 2.8e6), `${(final.bitrate / 1e6).toFixed(1)} Mb/s`);
   check('durée du montage respectée', Math.abs(final.duration - twin.expected) < 0.03, `${final.duration.toFixed(2)} / ${twin.expected.toFixed(2)} s`);
   check('aucune image jetée', final.dropped.screen + final.dropped.camera === 0, JSON.stringify(final.dropped));
   if (granted) {

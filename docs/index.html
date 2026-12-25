@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Clicglove: tab recordings that zoom themselves</title>
+<meta name="description" content="A free Chrome extension that records a tab, zooms in on your clicks and swaps the cursor for a cartoon glove. Everything stays on your computer.">
+<link rel="canonical" href="https://likeur.github.io/clicglove/">
+<link rel="alternate" hreflang="en" href="https://likeur.github.io/clicglove/">
+<link rel="alternate" hreflang="fr" href="https://likeur.github.io/clicglove/fr/">
+<link rel="alternate" hreflang="x-default" href="https://likeur.github.io/clicglove/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clicglove: tab recordings that zoom themselves">
+<meta property="og:description" content="A free Chrome extension that records a tab, zooms in on your clicks and swaps the cursor for a cartoon glove. Everything stays on your computer.">
+<meta property="og:url" content="https://likeur.github.io/clicglove/">
+<meta property="og:image" content="https://likeur.github.io/clicglove/images/zoom-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6b45f">
+<link rel="icon" href="images/icon.png?v=caca85a5">
+<link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=06ea9f34">
+</head>
+<body>
+<header class="band top">
+  <a class="brand" href="#top"><img src="images/icon.png?v=caca85a5" alt="" width="40" height="40">Clicglove</a>
+  <nav aria-label="Main">
+    <a class="wide" href="#editor">Editor</a>
+    <a class="wide" href="#privacy">Privacy</a>
+    <a href="https://github.com/Likeur/clicglove">GitHub</a>
+    <a href="fr/" lang="fr" hreflang="fr">Français</a>
+  </nav>
+</header>
+<main id="top">
+<section class="band hero">
+  <div class="say">
+    <h1>Screen demos that zoom themselves</h1>
+    <p>Clicglove records a Chrome tab. It moves in when you click, puts a cartoon glove on your cursor and shows your face in a bubble.</p>
+    <p class="actions"><a class="button" href="#install">Install for free</a><a class="plain" href="https://github.com/Likeur/clicglove">Read the code</a></p>
+  </div>
+  <div>
+    <video id="film" src="video/demo.mp4?v=98e9ec57" poster="video/demo.jpg?v=8859ed98" width="1440" height="904" autoplay muted loop playsinline preload="auto" aria-label="A real demo made with Clicglove: the camera moves from side by side to a bubble, a column, then full screen"></video>
+    <p class="under"><button type="button" id="roll" data-play="Play" data-pause="Pause">Play</button><button type="button" id="sound" data-on="Turn sound on (French)" data-off="Turn sound off">Turn sound on (French)</button></p>
+  </div>
+</section>
+
+<section class="band try">
+  <div class="say">
+    <h2>Click, and it zooms</h2>
+    <p>This little website is a demo. Click anywhere in it: the frame moves in, then follows your mouse, just like in your videos.</p>
+  </div>
+  <div class="demo">
+    <div class="stage" id="stage" role="group" aria-label="Demo on a made-up website">
+      <div class="screen" id="screen"><div class="fit"><div class="lens" id="lens">
+        <div class="side"><b>Verdura</b><span class="on">Overview</span><span>Plants</span><span>Orders</span></div>
+        <div class="app">
+          <div class="line"><strong>Good morning</strong><button type="button" id="add">Add a plant</button></div>
+          <div class="cards"><div>Orders<b>128</b></div><div>In stock<b id="stock">342</b></div><div>To water<b>17</b></div></div>
+          <div class="sales">Sales by day<div><i style="height:45%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:64%"></i></div></div>
+        </div>
+        <div class="veil" id="dialog"><div><strong>New plant</strong><input id="name" autocomplete="off" aria-label="Plant name" placeholder="Name"><button type="button" id="save">Save</button></div></div>
+        <div class="hand" id="hand" aria-hidden="true"></div>
+      </div></div></div>
+      <div class="bubble"><svg viewBox="310 60 660 660" preserveAspectRatio="xMidYMax" aria-hidden="true"><rect width="1280" height="720" fill="#bfe3d2"/>
+<path d="M380 720q20-190 260-190t260 190z" fill="#e34536"/><rect x="585" y="440" width="110" height="130" rx="50" fill="#a9683f"/><ellipse cx="640" cy="320" rx="150" ry="178" fill="#bd7a4c"/>
+<path d="M480 330q-30-220 160-220t160 220q-30-120-90-140-120 40-200 10-20 40-30 130z" fill="#241a17"/><g class="eyes"><circle cx="585" cy="325" r="15" fill="#241a17"/><circle cx="695" cy="325" r="15" fill="#241a17"/></g>
+<path d="M560 285q25-18 48-4M672 281q25-14 48 4" stroke="#241a17" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M580 395q60 62 120 0z" fill="#fff" stroke="#241a17" stroke-width="7" stroke-linejoin="round"/></svg></div>
+    </div>
+    <p class="under"><button type="button" id="play" data-play="Play the demo" data-pause="Pause the demo">Play the demo</button><span>Or click inside it yourself.</span></p>
+  </div>
+</section>
+
+<section class="band cursors">
+  <div class="say">
+    <h2>Nobody loses your cursor again</h2>
+    <p>The small system arrow vanishes in a video. Clicglove hides it and draws one of 20 shapes instead, picked to match what the page asks for. <span class="mouse">Move over them to try them on.</span></p>
+  </div>
+  <ul id="shapes"><li data-kind="arrow"><span>Arrow</span></li><li data-kind="link"><span>Link</span></li><li data-kind="openHand"><span>Grab</span></li><li data-kind="closedHand"><span>Hold</span></li><li data-kind="text"><span>Text</span></li><li data-kind="textVertical"><span>Vertical text</span></li><li data-kind="move"><span>Move</span></li><li data-kind="resizeHorizontal"><span>Width</span></li><li data-kind="resizeVertical"><span>Height</span></li><li data-kind="resizeFalling"><span>Corner</span></li><li data-kind="resizeRising"><span>Other corner</span></li><li data-kind="zoomIn"><span>Zoom in</span></li><li data-kind="zoomOut"><span>Zoom out</span></li><li data-kind="crosshair"><span>Aim</span></li><li data-kind="copy"><span>Copy</span></li><li data-kind="alias"><span>Shortcut</span></li><li data-kind="forbidden"><span>Not allowed</span></li><li data-kind="help"><span>Help</span></li><li data-kind="menu"><span>Menu</span></li><li data-kind="busy"><span>Busy</span></li></ul>
+</section>
+
+<section class="band editor" id="editor">
+  <div class="say">
+    <h2>Stop recording, start trimming</h2>
+    <p>Your zooms are already on the timeline. Move them, change their strength, or remove the ones you don’t want.</p>
+  </div>
+  <img src="images/editor.webp?v=c0e340fc" width="2000" height="1252" loading="lazy" alt="The Clicglove editor: a preview with the camera bubble, the layouts and backgrounds, and a timeline with clips and seven scenes">
+  <ul class="three">
+    <li><h3>Cut without fear</h3><p>Trim the ends, split a clip, delete a part. Everything can be undone, and a deleted part can be restored.</p></li>
+    <li><h3>Four keys to know</h3><p><kbd>Space</kbd> plays, <kbd>C</kbd> cuts, <kbd>S</kbd> starts a scene, <kbd>Z</kbd> adds a zoom.</p></li>
+    <li><h3>A clean MP4</h3><p>No watermark, account or time limit. The file is made on your computer.</p></li>
+  </ul>
+</section>
+
+<section class="band camera">
+  <div class="say">
+    <h2>Your face, where you want it</h2>
+    <p>Turn on your camera and microphone before recording. Put it in a bubble, beside the page or full screen, and change it from scene to scene in the editor.</p>
+    <fieldset><legend>Layout</legend><label><input type="radio" name="layout" value="bubble" checked><span>Bubble</span></label><label><input type="radio" name="layout" value="side"><span>Side by side</span></label><label><input type="radio" name="layout" value="column"><span>Column</span></label><label><input type="radio" name="layout" value="camera"><span>Camera only</span></label></fieldset>
+    <fieldset class="only"><legend>Shape</legend><label><input type="radio" name="shape" value="circle" checked><span>Round</span></label><label><input type="radio" name="shape" value="square"><span>Square</span></label><label><input type="radio" name="shape" value="rectangle"><span>Rectangle</span></label></fieldset>
+    <fieldset class="only"><legend>Position</legend><label><input type="radio" name="corner" value="top left"><span>Top left</span></label><label><input type="radio" name="corner" value="top right"><span>Top right</span></label><label><input type="radio" name="corner" value="bottom left"><span>Bottom left</span></label><label><input type="radio" name="corner" value="bottom right" checked><span>Bottom right</span></label></fieldset>
+  </div>
+  <div class="stage" id="frame"><div class="screen page"><i></i><i></i><i></i><i></i></div><div class="bubble"><svg viewBox="310 60 660 660" preserveAspectRatio="xMidYMax" aria-hidden="true"><rect width="1280" height="720" fill="#bfe3d2"/>
+<path d="M380 720q20-190 260-190t260 190z" fill="#e34536"/><rect x="585" y="440" width="110" height="130" rx="50" fill="#a9683f"/><ellipse cx="640" cy="320" rx="150" ry="178" fill="#bd7a4c"/>
+<path d="M480 330q-30-220 160-220t160 220q-30-120-90-140-120 40-200 10-20 40-30 130z" fill="#241a17"/><g class="eyes"><circle cx="585" cy="325" r="15" fill="#241a17"/><circle cx="695" cy="325" r="15" fill="#241a17"/></g>
+<path d="M560 285q25-18 48-4M672 281q25-14 48 4" stroke="#241a17" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M580 395q60 62 120 0z" fill="#fff" stroke="#241a17" stroke-width="7" stroke-linejoin="round"/></svg></div></div>
+</section>
+
+<section class="band privacy" id="privacy">
+  <h2><span style="--i:0">Nothing</span> <span style="--i:1">leaves</span> <span style="--i:2">your</span> <span style="--i:3">computer</span></h2>
+  <div>
+    <p>Clicglove has no server, so there is nowhere for your videos to go. Recording, editing and export all happen in Chrome.</p>
+    <p>While you record, it notes where the mouse is and when you press a key, to hold the zoom. It never reads which key.</p>
+    <p>The code is open under the MIT license, so you can check. <a href="https://github.com/Likeur/clicglove/blob/main/PRIVACY.md">Privacy policy</a></p>
+  </div>
+</section>
+
+<section class="band install" id="install">
+  <div class="glove" data-art="link" aria-hidden="true"></div>
+  <div>
+    <h2>Put the glove on</h2>
+    <ol><li><h3>Download</h3><p>Get <a href="https://github.com/Likeur/clicglove/archive/refs/heads/main.zip">the ZIP from GitHub</a> and unzip it.</p></li><li><h3>Load it in Chrome</h3><p>Go to <code>chrome://extensions</code>, turn on developer mode, click “Load unpacked” and pick the <code>extension</code> folder.</p></li><li><h3>Record</h3><p>On any website, click the Clicglove icon, then “Record this tab”. Click the icon again to stop: the editor opens.</p></li></ol>
+    <h3>Good to know</h3>
+    <ul>
+      <li>Clicglove needs Chrome 116 or later, on a computer.</li>
+      <li>Only your microphone is recorded, not the sound of the tab.</li>
+      <li>Only the latest recording is kept, so save your video before starting another.</li>
+      <li>To follow the mouse from one site to another, or over an embedded video, Clicglove asks for access to all sites. You can say no.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <span>Clicglove, free and open source</span>
+  <nav aria-label="Footer"><a href="https://github.com/Likeur/clicglove">GitHub</a><a href="https://github.com/Likeur/clicglove/issues">Report a problem</a><a href="https://github.com/Likeur/clicglove/blob/main/LICENSE">MIT license</a></nav>
+</footer>
+<script src="cursor.js?v=98af0359"></script>
+<script src="site.js?v=90e09593"></script>
+</body>
+</html>

@@ -179,17 +179,8 @@
   "secondsRemoved": {
     "message": "$1 s, deleted"
   },
-  "look": {
-    "message": "Look"
-  },
   "background": {
     "message": "Background"
-  },
-  "gradient": {
-    "message": "Gradient"
-  },
-  "noMargin": {
-    "message": "No margin"
   },
   "round": {
     "message": "Round"
@@ -200,11 +191,8 @@
   "rectangle": {
     "message": "Rectangle"
   },
-  "hidden": {
-    "message": "Hidden"
-  },
   "position": {
-    "message": "Position"
+    "message": "Place"
   },
   "bottomRight": {
     "message": "Bottom right"
@@ -231,13 +219,13 @@
     "message": "Split"
   },
   "splitTip": {
-    "message": "C key"
+    "message": "Cut here (C)"
   },
   "addZoom": {
-    "message": "Add a zoom"
+    "message": "Zoom"
   },
   "addZoomTip": {
-    "message": "Z key"
+    "message": "Add a zoom here (Z)"
   },
   "enlarge": {
     "message": "Enlarge"
@@ -325,5 +313,134 @@
   },
   "welcomePrivacy": {
     "message": "While you record, Clicglove notes where the mouse is and when a key is pressed, never which one. The video, your camera and these notes stay on this computer."
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "layoutBubble": {
+    "message": "Bubble"
+  },
+  "layoutSide": {
+    "message": "Side by side"
+  },
+  "layoutSideLeft": {
+    "message": "Camera on the left"
+  },
+  "layoutColumn": {
+    "message": "Column"
+  },
+  "layoutCamera": {
+    "message": "Camera only"
+  },
+  "layoutScreen": {
+    "message": "Screen only"
+  },
+  "bubbleShape": {
+    "message": "Bubble shape"
+  },
+  "margin": {
+    "message": "Margin"
+  },
+  "marginNone": {
+    "message": "None"
+  },
+  "marginSmall": {
+    "message": "Small"
+  },
+  "marginMedium": {
+    "message": "Medium"
+  },
+  "marginLarge": {
+    "message": "Large"
+  },
+  "addScene": {
+    "message": "Scene"
+  },
+  "addSceneTip": {
+    "message": "Start a new scene here (S)"
+  },
+  "removeScene": {
+    "message": "Remove"
+  },
+  "sceneOf": {
+    "message": "scene $1 of $2"
+  },
+  "sceneLabel": {
+    "message": "Scene $1, $2, from $3 to $4"
+  },
+  "sceneNoRoom": {
+    "message": "Too close to the start or end of a scene."
+  },
+  "ember": {
+    "message": "Ember"
+  },
+  "peach": {
+    "message": "Peach"
+  },
+  "citrus": {
+    "message": "Citrus"
+  },
+  "sand": {
+    "message": "Sand"
+  },
+  "candy": {
+    "message": "Candy"
+  },
+  "aurora": {
+    "message": "Aurora"
+  },
+  "sunset": {
+    "message": "Sunset"
+  },
+  "berry": {
+    "message": "Berry"
+  },
+  "sky": {
+    "message": "Sky"
+  },
+  "lagoon": {
+    "message": "Lagoon"
+  },
+  "mint": {
+    "message": "Mint"
+  },
+  "meadow": {
+    "message": "Meadow"
+  },
+  "night": {
+    "message": "Night"
+  },
+  "graphite": {
+    "message": "Graphite"
+  },
+  "black": {
+    "message": "Black"
+  },
+  "cream": {
+    "message": "Cream"
+  },
+  "white": {
+    "message": "White"
+  },
+  "red": {
+    "message": "Red"
+  },
+  "rate": {
+    "message": "Video file"
+  },
+  "smooth": {
+    "message": "Smooth"
+  },
+  "light": {
+    "message": "Light"
+  },
+  "smoothTip": {
+    "message": "60 frames per second"
+  },
+  "lightTip": {
+    "message": "30 frames per second, half the size"
+  },
+  "about": {
+    "message": "about $1 MB"
   }
 }

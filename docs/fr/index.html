@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Clicglove : des démos qui zooment toutes seules</title>
+<meta name="description" content="Une extension Chrome gratuite qui filme un onglet, zoome sur tes clics et remplace le curseur par un gant cartoon. Tout reste sur ton ordinateur.">
+<link rel="canonical" href="https://likeur.github.io/clicglove/fr/">
+<link rel="alternate" hreflang="en" href="https://likeur.github.io/clicglove/">
+<link rel="alternate" hreflang="fr" href="https://likeur.github.io/clicglove/fr/">
+<link rel="alternate" hreflang="x-default" href="https://likeur.github.io/clicglove/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clicglove : des démos qui zooment toutes seules">
+<meta property="og:description" content="Une extension Chrome gratuite qui filme un onglet, zoome sur tes clics et remplace le curseur par un gant cartoon. Tout reste sur ton ordinateur.">
+<meta property="og:url" content="https://likeur.github.io/clicglove/fr/">
+<meta property="og:image" content="https://likeur.github.io/clicglove/images/zoom-fr.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6b45f">
+<link rel="icon" href="../images/icon.png?v=caca85a5">
+<link rel="preload" href="../fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=06ea9f34">
+</head>
+<body>
+<header class="band top">
+  <a class="brand" href="#top"><img src="../images/icon.png?v=caca85a5" alt="" width="40" height="40">Clicglove</a>
+  <nav aria-label="Principale">
+    <a class="wide" href="#editor">Montage</a>
+    <a class="wide" href="#privacy">Confidentialité</a>
+    <a href="https://github.com/Likeur/clicglove">GitHub</a>
+    <a href="../" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+<main id="top">
+<section class="band hero">
+  <div class="say">
+    <h1>Des démos qui zooment toutes seules</h1>
+    <p>Clicglove filme un onglet de Chrome. Il se rapproche quand tu cliques, met un gant cartoon à ton curseur et montre ton visage dans une bulle.</p>
+    <p class="actions"><a class="button" href="#install">Installer gratuitement</a><a class="plain" href="https://github.com/Likeur/clicglove">Voir le code</a></p>
+  </div>
+  <div>
+    <video id="film" src="../video/demo.mp4?v=98e9ec57" poster="../video/demo.jpg?v=8859ed98" width="1440" height="904" autoplay muted loop playsinline preload="auto" aria-label="Une vraie démo faite avec Clicglove : la caméra passe du côte à côte à une bulle, une colonne, puis en plein écran"></video>
+    <p class="under"><button type="button" id="roll" data-play="Lire" data-pause="Pause">Lire</button><button type="button" id="sound" data-on="Activer le son" data-off="Couper le son">Activer le son</button></p>
+  </div>
+</section>
+
+<section class="band try">
+  <div class="say">
+    <h2>Tu cliques, ça zoome</h2>
+    <p>Ce petit site est une démo. Clique n'importe où dedans : le cadre se rapproche, puis suit ta souris, comme dans tes vidéos.</p>
+  </div>
+  <div class="demo">
+    <div class="stage" id="stage" role="group" aria-label="Démo sur un site inventé">
+      <div class="screen" id="screen"><div class="fit"><div class="lens" id="lens">
+        <div class="side"><b>Verdura</b><span class="on">Accueil</span><span>Plantes</span><span>Commandes</span></div>
+        <div class="app">
+          <div class="line"><strong>Bonjour</strong><button type="button" id="add">Ajouter une plante</button></div>
+          <div class="cards"><div>Commandes<b>128</b></div><div>En stock<b id="stock">342</b></div><div>À arroser<b>17</b></div></div>
+          <div class="sales">Ventes par jour<div><i style="height:45%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:64%"></i></div></div>
+        </div>
+        <div class="veil" id="dialog"><div><strong>Nouvelle plante</strong><input id="name" autocomplete="off" aria-label="Nom de la plante" placeholder="Nom"><button type="button" id="save">Enregistrer</button></div></div>
+        <div class="hand" id="hand" aria-hidden="true"></div>
+      </div></div></div>
+      <div class="bubble"><svg viewBox="310 60 660 660" preserveAspectRatio="xMidYMax" aria-hidden="true"><rect width="1280" height="720" fill="#bfe3d2"/>
+<path d="M380 720q20-190 260-190t260 190z" fill="#e34536"/><rect x="585" y="440" width="110" height="130" rx="50" fill="#a9683f"/><ellipse cx="640" cy="320" rx="150" ry="178" fill="#bd7a4c"/>
+<path d="M480 330q-30-220 160-220t160 220q-30-120-90-140-120 40-200 10-20 40-30 130z" fill="#241a17"/><g class="eyes"><circle cx="585" cy="325" r="15" fill="#241a17"/><circle cx="695" cy="325" r="15" fill="#241a17"/></g>
+<path d="M560 285q25-18 48-4M672 281q25-14 48 4" stroke="#241a17" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M580 395q60 62 120 0z" fill="#fff" stroke="#241a17" stroke-width="7" stroke-linejoin="round"/></svg></div>
+    </div>
+    <p class="under"><button type="button" id="play" data-play="Lancer la démo" data-pause="Mettre en pause">Lancer la démo</button><span>Ou clique dedans toi-même.</span></p>
+  </div>
+</section>
+
+<section class="band cursors">
+  <div class="say">
+    <h2>On ne perd plus ton curseur de vue</h2>
+    <p>La petite flèche du système disparaît dans une vidéo. Clicglove la masque et dessine à la place une de ses 20 formes, choisie selon ce que la page demande. <span class="mouse">Passe la souris dessus pour les essayer.</span></p>
+  </div>
+  <ul id="shapes"><li data-kind="arrow"><span>Flèche</span></li><li data-kind="link"><span>Lien</span></li><li data-kind="openHand"><span>Attraper</span></li><li data-kind="closedHand"><span>Tenir</span></li><li data-kind="text"><span>Texte</span></li><li data-kind="textVertical"><span>Texte vertical</span></li><li data-kind="move"><span>Déplacer</span></li><li data-kind="resizeHorizontal"><span>Largeur</span></li><li data-kind="resizeVertical"><span>Hauteur</span></li><li data-kind="resizeFalling"><span>Coin</span></li><li data-kind="resizeRising"><span>Autre coin</span></li><li data-kind="zoomIn"><span>Agrandir</span></li><li data-kind="zoomOut"><span>Réduire</span></li><li data-kind="crosshair"><span>Viser</span></li><li data-kind="copy"><span>Copier</span></li><li data-kind="alias"><span>Raccourci</span></li><li data-kind="forbidden"><span>Interdit</span></li><li data-kind="help"><span>Aide</span></li><li data-kind="menu"><span>Menu</span></li><li data-kind="busy"><span>Patienter</span></li></ul>
+</section>
+
+<section class="band editor" id="editor">
+  <div class="say">
+    <h2>Tu arrêtes, l'éditeur s'ouvre</h2>
+    <p>Tes zooms sont déjà sur la ligne de temps. Déplace-les, règle leur force ou supprime ceux dont tu ne veux pas.</p>
+  </div>
+  <img src="../images/editor.webp?v=c0e340fc" width="2000" height="1252" loading="lazy" alt="L'éditeur de Clicglove : un aperçu avec la bulle caméra, les dispositions et les fonds, et une ligne de temps avec les plans et sept scènes">
+  <ul class="three">
+    <li><h3>Coupe sans risque</h3><p>Rogne les bords, coupe un plan, supprime un passage. Tout peut être annulé, et un passage supprimé peut être rétabli.</p></li>
+    <li><h3>Quatre touches à connaître</h3><p><kbd>Espace</kbd> lit, <kbd>C</kbd> coupe, <kbd>S</kbd> ouvre une scène, <kbd>Z</kbd> ajoute un zoom.</p></li>
+    <li><h3>Un MP4 propre</h3><p>Pas de filigrane, de compte ni de limite de durée. Le fichier est créé sur ton ordinateur.</p></li>
+  </ul>
+</section>
+
+<section class="band camera">
+  <div class="say">
+    <h2>Ton visage, là où tu veux</h2>
+    <p>Active ta caméra et ton micro avant de filmer. Mets-la en bulle, à côté de la page ou en plein écran, et change d'une scène à l'autre dans l'éditeur.</p>
+    <fieldset><legend>Disposition</legend><label><input type="radio" name="layout" value="bubble" checked><span>Bulle</span></label><label><input type="radio" name="layout" value="side"><span>Côte à côte</span></label><label><input type="radio" name="layout" value="column"><span>Colonne</span></label><label><input type="radio" name="layout" value="camera"><span>Caméra seule</span></label></fieldset>
+    <fieldset class="only"><legend>Forme</legend><label><input type="radio" name="shape" value="circle" checked><span>Ronde</span></label><label><input type="radio" name="shape" value="square"><span>Carrée</span></label><label><input type="radio" name="shape" value="rectangle"><span>Rectangle</span></label></fieldset>
+    <fieldset class="only"><legend>Position</legend><label><input type="radio" name="corner" value="top left"><span>En haut à gauche</span></label><label><input type="radio" name="corner" value="top right"><span>En haut à droite</span></label><label><input type="radio" name="corner" value="bottom left"><span>En bas à gauche</span></label><label><input type="radio" name="corner" value="bottom right" checked><span>En bas à droite</span></label></fieldset>
+  </div>
+  <div class="stage" id="frame"><div class="screen page"><i></i><i></i><i></i><i></i></div><div class="bubble"><svg viewBox="310 60 660 660" preserveAspectRatio="xMidYMax" aria-hidden="true"><rect width="1280" height="720" fill="#bfe3d2"/>
+<path d="M380 720q20-190 260-190t260 190z" fill="#e34536"/><rect x="585" y="440" width="110" height="130" rx="50" fill="#a9683f"/><ellipse cx="640" cy="320" rx="150" ry="178" fill="#bd7a4c"/>
+<path d="M480 330q-30-220 160-220t160 220q-30-120-90-140-120 40-200 10-20 40-30 130z" fill="#241a17"/><g class="eyes"><circle cx="585" cy="325" r="15" fill="#241a17"/><circle cx="695" cy="325" r="15" fill="#241a17"/></g>
+<path d="M560 285q25-18 48-4M672 281q25-14 48 4" stroke="#241a17" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M580 395q60 62 120 0z" fill="#fff" stroke="#241a17" stroke-width="7" stroke-linejoin="round"/></svg></div></div>
+</section>
+
+<section class="band privacy" id="privacy">
+  <h2><span style="--i:0">Rien</span> <span style="--i:1">ne</span> <span style="--i:2">quitte</span> <span style="--i:3">ton</span> <span style="--i:4">ordinateur</span></h2>
+  <div>
+    <p>Clicglove n'a pas de serveur : tes vidéos n'ont nulle part où aller. L'enregistrement, le montage et l'export se font dans Chrome.</p>
+    <p>Pendant que tu filmes, il note où est la souris et quand tu appuies sur une touche, pour maintenir le zoom. Il ne lit jamais laquelle.</p>
+    <p>Le code est ouvert, sous licence MIT : tu peux vérifier. <a href="https://github.com/Likeur/clicglove/blob/main/PRIVACY.md#français">Politique de confidentialité</a></p>
+  </div>
+</section>
+
+<section class="band install" id="install">
+  <div class="glove" data-art="link" aria-hidden="true"></div>
+  <div>
+    <h2>Enfile le gant</h2>
+    <ol><li><h3>Télécharge</h3><p>Récupère <a href="https://github.com/Likeur/clicglove/archive/refs/heads/main.zip">le ZIP sur GitHub</a>, puis décompresse-le.</p></li><li><h3>Charge-la dans Chrome</h3><p>Va sur <code>chrome://extensions</code>, active le mode développeur, clique sur « Charger l'extension non empaquetée » et choisis le dossier <code>extension</code>.</p></li><li><h3>Filme</h3><p>Sur un site, clique sur l'icône Clicglove, puis sur « Filmer cet onglet ». Reclique sur l'icône pour arrêter : l'éditeur s'ouvre.</p></li></ol>
+    <h3>Bon à savoir</h3>
+    <ul>
+      <li>Il faut Chrome 116 ou plus récent, sur ordinateur.</li>
+      <li>Seul ton micro est enregistré, pas le son de l'onglet.</li>
+      <li>Seul le dernier enregistrement est gardé : enregistre ta vidéo avant d’en commencer une autre.</li>
+      <li>Pour suivre la souris d'un site à l'autre, ou sur une vidéo intégrée, Clicglove demande l'accès à tous les sites. Tu peux refuser.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <span>Clicglove, gratuit et open source</span>
+  <nav aria-label="Pied de page"><a href="https://github.com/Likeur/clicglove">GitHub</a><a href="https://github.com/Likeur/clicglove/issues">Signaler un problème</a><a href="https://github.com/Likeur/clicglove/blob/main/LICENSE">Licence MIT</a></nav>
+</footer>
+<script src="../cursor.js?v=98af0359"></script>
+<script src="../site.js?v=90e09593"></script>
+</body>
+</html>

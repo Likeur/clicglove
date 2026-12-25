@@ -179,17 +179,8 @@
   "secondsRemoved": {
     "message": "$1 s, supprimé"
   },
-  "look": {
-    "message": "Habillage"
-  },
   "background": {
     "message": "Fond"
-  },
-  "gradient": {
-    "message": "Dégradé"
-  },
-  "noMargin": {
-    "message": "Sans marge"
   },
   "round": {
     "message": "Ronde"
@@ -200,11 +191,8 @@
   "rectangle": {
     "message": "Rectangle"
   },
-  "hidden": {
-    "message": "Masquée"
-  },
   "position": {
-    "message": "Position"
+    "message": "Place"
   },
   "bottomRight": {
     "message": "En bas à droite"
@@ -231,13 +219,13 @@
     "message": "Couper"
   },
   "splitTip": {
-    "message": "Touche C"
+    "message": "Couper ici (touche C)"
   },
   "addZoom": {
-    "message": "Ajouter un zoom"
+    "message": "Zoom"
   },
   "addZoomTip": {
-    "message": "Touche Z"
+    "message": "Ajouter un zoom ici (touche Z)"
   },
   "enlarge": {
     "message": "Agrandir"
@@ -325,5 +313,134 @@
   },
   "welcomePrivacy": {
     "message": "Pendant l'enregistrement, Clicglove relève la position de la souris et l'heure des frappes, jamais la touche. La vidéo, ta caméra et ces relevés restent sur cet ordinateur."
+  },
+  "layout": {
+    "message": "Disposition"
+  },
+  "layoutBubble": {
+    "message": "Bulle"
+  },
+  "layoutSide": {
+    "message": "Côte à côte"
+  },
+  "layoutSideLeft": {
+    "message": "Caméra à gauche"
+  },
+  "layoutColumn": {
+    "message": "Colonne"
+  },
+  "layoutCamera": {
+    "message": "Caméra seule"
+  },
+  "layoutScreen": {
+    "message": "Écran seul"
+  },
+  "bubbleShape": {
+    "message": "Forme de la bulle"
+  },
+  "margin": {
+    "message": "Marge"
+  },
+  "marginNone": {
+    "message": "Aucune"
+  },
+  "marginSmall": {
+    "message": "Fine"
+  },
+  "marginMedium": {
+    "message": "Moyenne"
+  },
+  "marginLarge": {
+    "message": "Large"
+  },
+  "addScene": {
+    "message": "Scène"
+  },
+  "addSceneTip": {
+    "message": "Commencer une scène ici (touche S)"
+  },
+  "removeScene": {
+    "message": "Supprimer"
+  },
+  "sceneOf": {
+    "message": "scène $1 sur $2"
+  },
+  "sceneLabel": {
+    "message": "Scène $1, $2, de $3 à $4"
+  },
+  "sceneNoRoom": {
+    "message": "Trop près du début ou de la fin d'une scène."
+  },
+  "ember": {
+    "message": "Braise"
+  },
+  "peach": {
+    "message": "Pêche"
+  },
+  "citrus": {
+    "message": "Agrume"
+  },
+  "sand": {
+    "message": "Sable"
+  },
+  "candy": {
+    "message": "Bonbon"
+  },
+  "aurora": {
+    "message": "Aurore"
+  },
+  "sunset": {
+    "message": "Couchant"
+  },
+  "berry": {
+    "message": "Cassis"
+  },
+  "sky": {
+    "message": "Ciel"
+  },
+  "lagoon": {
+    "message": "Lagon"
+  },
+  "mint": {
+    "message": "Menthe"
+  },
+  "meadow": {
+    "message": "Prairie"
+  },
+  "night": {
+    "message": "Nuit"
+  },
+  "graphite": {
+    "message": "Graphite"
+  },
+  "black": {
+    "message": "Noir"
+  },
+  "cream": {
+    "message": "Crème"
+  },
+  "white": {
+    "message": "Blanc"
+  },
+  "red": {
+    "message": "Rouge"
+  },
+  "rate": {
+    "message": "Fichier vidéo"
+  },
+  "smooth": {
+    "message": "Fluide"
+  },
+  "light": {
+    "message": "Légère"
+  },
+  "smoothTip": {
+    "message": "60 images par seconde"
+  },
+  "lightTip": {
+    "message": "30 images par seconde, deux fois moins lourd"
+  },
+  "about": {
+    "message": "environ $1 Mo"
   }
 }

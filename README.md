@@ -16,8 +16,10 @@ A Chrome extension that records a tab and turns it into a demo: it zooms in on y
 
 The editor opens when recording stops and remembers your work.
 
-- `Space` plays, `C` splits, `Z` adds a zoom, `Delete` removes or restores the selection.
+- `Space` plays, `C` splits, `S` starts a scene, `Z` adds a zoom, `Delete` removes or restores the selection.
 - `←` `→` move one frame, or one second with `Shift`. `⌘Z` / `Ctrl+Z` undoes, and redoes with `Shift`.
+- `1` to `6` change the layout of the scene under the playhead. You can also drag the bubble from corner to corner in the preview.
+- Next to “Create video”, choose Smooth (60 frames per second) or Light (30, half the file size).
 - Drag the light edges to trim, a purple block to move a zoom, or its edges to change its length.
 
 ## Known limits
@@ -38,6 +40,7 @@ There is no build step: `extension/` is the extension. Comments in the code are 
 - `npm install`, then `npm test`. The tests drive a real Chromium; `CHROME=/path/to/chrome` chooses another one.
 - `npm run pack` creates the Chrome Web Store package in `dist/`.
 - `npm run icons` and `npm run images` redraw the icons and the store images.
+- `npm run site` rebuilds the website in `docs/` in both languages. Its styles and script are edited there directly.
 
 ## Licence
 

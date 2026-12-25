@@ -9,7 +9,18 @@
   .row { display: grid; gap: 6px; }
   .row label { display: flex; justify-content: space-between; align-items: center; font-weight: 600; cursor: pointer; }
   input[type=checkbox] { width: 18px; height: 18px; accent-color: #e34536; }
-  select { font: inherit; width: 100%; color: #f5f0e6; background: #292521; border: 1px solid #ffffff24; border-radius: 8px; padding: 6px 8px; }
+  select { font: inherit; width: 100%; color: #f5f0e6; background: #292521; border: 1px solid #ffffff24; border-radius: 8px; padding: 6px 8px; cursor: pointer; }
+  /* Menu dessiné comme le reste. Avant Chrome 135, celui du système s'ouvre à la place. */
+  @supports (appearance: base-select) {
+    select, ::picker(select) { appearance: base-select; }
+    select { position: relative; padding: 7px 32px 7px 10px; align-items: center; min-width: 0; overflow: hidden; white-space: nowrap; }
+    select:hover { background: #36302b; }
+    select::picker-icon { content: ''; position: absolute; inset: 0 0 0 auto; width: 30px; background: inherit; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a89c8c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m2 2 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
+    ::picker(select) { width: anchor-size(width); margin-block: 4px; padding: 4px; border: 1px solid #ffffff24; border-radius: 10px; background: #292521; color: #f5f0e6; box-shadow: 0 8px 24px #0009; }
+    option { padding: 7px 10px; border-radius: 7px; gap: 8px; white-space: normal; }
+    option:hover, option:focus-visible { background: #45392f; outline: 0; }
+    option::checkmark { order: 1; margin-left: auto; color: #e8ab66; }
+  }
   button { font: inherit; font-weight: 600; background: #e34536; color: #fff; border: 0; border-radius: 8px; padding: 10px; cursor: pointer; }
   button:disabled { opacity: .5; cursor: default; }
   a { color: #a89c8c; text-align: center; }

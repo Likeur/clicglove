@@ -10,6 +10,8 @@ let shift = 0;
 export const syncClock = () => { shift = Date.now() - performance.timeOrigin - performance.now(); };
 export const wallClock = () => performance.timeOrigin + performance.now() + shift;
 
+/** Secondes entre deux images clés : assez court pour que l'éditeur saute vite n'importe où. */
+const KEY_EVERY = 2;
 /** Attente la plus longue pour chauffer un encodeur, en ms. */
 const WARM_UP = 6000;
 
@@ -112,7 +114,7 @@ export class VideoTake extends Take {
   write(frame, time) {
     if (this.encoder.encodeQueueSize >= 8) { this.dropped = (this.dropped ?? 0) + 1; return false; }
     const shifted = new VideoFrame(frame, { timestamp: time });
-    this.encoder.encode(shifted, { keyFrame: this.count % this.fps === 0 });
+    this.encoder.encode(shifted, { keyFrame: this.count % (this.fps * KEY_EVERY) === 0 });
     shifted.close();
     this.count += 1;
   }

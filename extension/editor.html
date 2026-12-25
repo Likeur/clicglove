@@ -9,6 +9,11 @@
   <p id="status" role="status"></p>
   <button id="undo" class="quiet" data-t-title="undoTip" disabled data-t="undo"></button>
   <button id="redo" class="quiet" data-t-title="redoTip" disabled data-t="redo"></button>
+  <span id="size"></span>
+  <div id="rate" role="radiogroup" data-t-aria-label="rate" hidden>
+    <label data-t-title="smoothTip"><input type="radio" name="fps" value="60"><span data-t="smooth"></span></label>
+    <label data-t-title="lightTip"><input type="radio" name="fps" value="30"><span data-t="light"></span></label>
+  </div>
   <button id="export" class="main" disabled data-t="createVideo"></button>
 </header>
 <main id="editor" hidden>
@@ -29,10 +34,22 @@
       <button id="removeClip" class="quiet"></button>
     </section>
     <form id="look">
-      <h2 data-t="look"></h2>
-      <label><span data-t="background"></span> <select name="margin"><option value="0.06" data-t="gradient"></option><option value="0" data-t="noMargin"></option></select></label>
-      <label class="camera"><span data-t="camera"></span> <select name="shape"><option value="circle" data-t="round"></option><option value="square" data-t="square"></option><option value="rectangle" data-t="rectangle"></option><option value="" data-t="hidden"></option></select></label>
-      <label class="camera"><span data-t="position"></span> <select name="corner"><option value="bottom-right" data-t="bottomRight"></option><option value="bottom-left" data-t="bottomLeft"></option><option value="top-right" data-t="topRight"></option><option value="top-left" data-t="topLeft"></option></select></label>
+      <section class="camera">
+        <h2><span data-t="layout"></span> <small id="sceneText"></small> <button type="button" id="removeScene" class="quiet small" data-t="removeScene" hidden></button></h2>
+        <div id="layout" class="choices" role="radiogroup" data-t-aria-label="layout"></div>
+      </section>
+      <fieldset id="bubble" class="camera">
+        <div><h2 data-t="bubbleShape"></h2><div id="shape" class="choices" role="radiogroup" data-t-aria-label="bubbleShape"></div></div>
+        <div><h2 data-t="position"></h2><div id="corner" role="radiogroup" data-t-aria-label="position"></div></div>
+      </fieldset>
+      <section>
+        <h2 data-t="background"></h2>
+        <div id="backdrop" class="choices" role="radiogroup" data-t-aria-label="background"></div>
+      </section>
+      <section>
+        <h2 data-t="margin"></h2>
+        <div id="margin" class="choices" role="radiogroup" data-t-aria-label="margin"></div>
+      </section>
     </form>
     <div id="notes"></div>
     <button id="access" class="quiet" hidden data-t="followEverywhere"></button>
@@ -41,8 +58,9 @@
     <div class="tools">
       <button id="play" class="quiet" data-t-title="playTip" data-t="play"></button>
       <span id="time"></span>
-      <button id="split" class="quiet" data-t-title="splitTip" data-t="split"></button>
-      <button id="addZoom" class="quiet" data-t-title="addZoomTip" data-t="addZoom"></button>
+      <button id="split" class="quiet" data-t-title="splitTip"><span data-t="split"></span> <kbd>C</kbd></button>
+      <button id="addScene" class="quiet camera" data-t-title="addSceneTip"><span data-t="addScene"></span> <kbd>S</kbd></button>
+      <button id="addZoom" class="quiet" data-t-title="addZoomTip"><span data-t="addZoom"></span> <kbd>Z</kbd></button>
       <label class="scale"><span data-t="enlarge"></span> <input type="range" id="scale" min="1" max="12" step="0.5" value="1"></label>
     </div>
     <div id="timeline"></div>

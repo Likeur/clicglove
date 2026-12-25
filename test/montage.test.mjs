@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as m from '../extension/montage.js';
+import { arrange, LAYOUTS, layoutPath, SHAPES } from '../extension/layout.js';
 import { cameraPath } from '../extension/scene.js';
 
 const click = (time, x = 0.8, y = 0.8) => ({ type: 'down', time, x, y, pressed: true });
@@ -77,5 +78,53 @@ test('un zoom ajouté à la main marche même sans souris', () => {
     const view = cameraPath(pointer, zooms, times, 60)(200);
     assert.ok(view.zoom > 1.9, `zoom ${view.zoom}`);
     assert.ok(Math.abs(view.x - side) < 0.03, `centre ${view.x}, attendu ${side}`);
+  }
+});
+
+const filmed = m.initial({ ...project, camera: { start: 0 } });
+
+test('scènes : ajouter, déplacer, supprimer', () => {
+  assert.equal(start.scenes[0].layout, 'screen');
+  assert.equal(filmed.scenes[0].layout, 'bubble');
+  assert.equal(m.addScene(filmed, 0.1, 20), null);
+  let e = m.addScene(m.addScene(filmed, 5, 20, 'a'), 10, 20, 'b');
+  assert.deepEqual(e.scenes.map((s) => s.start), [0, 5, 10]);
+  assert.equal(m.sceneAt(e, 9.99).id, 'a');
+  assert.equal(m.sceneAt(e, 10).id, 'b');
+  near(m.moveScene(e, 'a', 50, 20).scenes[1].start, 10 - m.MIN_SCENE);
+  near(m.moveScene(e, 'b', 0, 20).scenes[2].start, 5 + m.MIN_SCENE);
+  assert.equal(m.moveScene(e, 's0', 3, 20), e);
+  e = m.removeScene(e, 's0');
+  assert.deepEqual(e.scenes.map((s) => [s.id, s.start]), [['a', 0], ['b', 10]]);
+  assert.equal(m.removeScene(m.removeScene(e, 'b'), 'a').scenes.length, 1);
+});
+
+test('un ancien montage garde son allure', () => {
+  const { scenes, ...old } = filmed;
+  const camera = { camera: { start: 0 } };
+  const next = m.upgrade({ ...old, look: { margin: 0, shape: 'square', corner: 'top-left' } }, camera);
+  assert.deepEqual([next.scenes[0].layout, next.scenes[0].shape, next.scenes[0].corner, next.look.margin], ['bubble', 'square', 'top-left', 0]);
+  assert.equal(m.upgrade({ ...old, look: { margin: 0, shape: '', corner: 'top-left' } }, camera).scenes[0].layout, 'screen');
+  assert.equal(m.upgrade(filmed, camera), filmed);
+});
+
+test('chaque disposition tient dans l\'image, sans se chevaucher ni déformer l\'écran', () => {
+  for (const aspect of [0.6, 1, 1.6, 2.2]) for (const layout of LAYOUTS) for (const shape of Object.keys(SHAPES)) for (const margin of [0, 0.1]) {
+    const { screen, camera } = arrange({ layout, shape, corner: 'bottom-right' }, margin, aspect);
+    for (const b of [screen, camera]) assert.ok(b.x >= -1e-9 && b.y >= -1e-9 && b.x + b.w <= aspect + 1e-9 && b.y + b.h <= 1 + 1e-9, `${layout} ${aspect}`);
+    near(screen.w / screen.h, aspect);
+    if (['side', 'sideLeft', 'column'].includes(layout)) assert.ok(screen.x + screen.w <= camera.x || camera.x + camera.w <= screen.x, layout);
+  }
+});
+
+test('les dispositions glissent sans saut, puis se posent', () => {
+  const e = m.changeScene(m.addScene(filmed, 5, 20, 'a'), 'a', { layout: 'camera' });
+  const times = Array.from({ length: 600 }, (_, i) => (i + 0.5) / 60);
+  const place = layoutPath(e, 1.6, times, 60);
+  assert.ok(Math.abs(place(299).camera.w - 0.26) < 1e-6);
+  near(place(420).camera.w, Math.fround(1.6));
+  for (let i = 1; i < 600; i += 1) {
+    const step = place(i).camera.w - place(i - 1).camera.w;
+    assert.ok(step >= -1e-6 && step < 0.12, `saut à ${i} : ${step}`);
   }
 });

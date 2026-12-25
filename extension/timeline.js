@@ -1,7 +1,8 @@
 // Timeline : plans, zooms, bornes et tête de lecture. Temps de l'enregistrement d'origine.
 import { number, t } from './text.js';
-import { clipEnd, moveZoom, resizeZoom, trim } from './montage.js';
+import { clipEnd, moveScene, moveZoom, resizeZoom, sceneEnd, trim } from './montage.js';
 
+export const LAYOUT_NAMES = { bubble: 'layoutBubble', side: 'layoutSide', sideLeft: 'layoutSideLeft', column: 'layoutColumn', camera: 'layoutCamera', screen: 'layoutScreen' };
 const DRAG = 3;
 const SNAP = 7;
 const STEPS = [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600];
@@ -30,6 +31,7 @@ export class Timeline {
     this.track = make('div', 'track', root);
     this.ruler = make('div', 'ruler', this.track);
     this.clips = make('div', 'lane clips', this.track);
+    this.scenes = make('div', 'lane scenes', this.track);
     this.zooms = make('div', 'lane zooms', this.track);
     this.hint = make('p', 'hint', this.zooms);
     this.hint.textContent = t('noZooms');
@@ -84,8 +86,9 @@ export class Timeline {
   }
 
   selectionOf(target) {
-    const { clip, zoom } = target.closest('[data-clip], [data-zoom]')?.dataset ?? {};
+    const { clip, scene, zoom } = target.closest('[data-clip], [data-scene], [data-zoom]')?.dataset ?? {};
     if (clip !== undefined) return { clip: Number(clip) };
+    if (scene) return { scene };
     return zoom ? { zoom } : null;
   }
 
@@ -98,11 +101,12 @@ export class Timeline {
     const origin = this.timeAt(event);
     const zoom = selection?.zoom && from.zooms.find((z) => z.id === selection.zoom);
     // Une poignée part de sa place exacte, où qu'on la saisisse.
-    const held = side ? from[side === 'start' ? 'trimStart' : 'trimEnd'] : handle ? zoom[handle] : origin;
+    const scene = handle && from.scenes.find((s) => s.id === selection.scene);
+    const held = side ? from[side === 'start' ? 'trimStart' : 'trimEnd'] : handle ? (scene ?? zoom)[handle] : origin;
     let moved = false;
     let latest = from;
 
-    const scrub = !side && !zoom;
+    const scrub = !side && !zoom && !scene;
     if (!side) this.on.select(selection);
     if (scrub) this.on.seek(origin);
 
@@ -112,6 +116,7 @@ export class Timeline {
       const time = this.timeAt(e);
       if (scrub) { this.on.seek(time); return; }
       if (side) latest = trim(from, side, this.snap(held + time - origin), this.duration);
+      else if (scene) latest = moveScene(from, scene.id, this.snap(held + time - origin), this.duration);
       else if (handle) latest = resizeZoom(from, zoom.id, handle, this.snap(held + time - origin), this.duration);
       else latest = moveZoom(from, zoom.id, zoom.start + time - origin, this.duration);
       this.on.change(latest, false);
@@ -161,6 +166,20 @@ export class Timeline {
       node.setAttribute('aria-label', t(clip.removed ? 'clipLabelRemoved' : 'clipLabel', index + 1, clock(clip.start, 1), clock(end, 1)));
       node.textContent = clip.removed ? t('removed') : t('clip', index + 1);
     });
+    edits.scenes.forEach((scene, index) => {
+      const node = this.node(`scene ${scene.id}`, this.scenes, (n) => {
+        n.dataset.scene = scene.id;
+        make('span', 'handle start', n).dataset.handle = 'start';
+        make('span', 'label', n);
+      });
+      const end = sceneEnd(edits, index, this.duration);
+      const name = t(LAYOUT_NAMES[scene.layout]);
+      this.place(node, scene.start, end);
+      node.firstChild.hidden = !index;
+      node.setAttribute('aria-pressed', selection?.scene === scene.id);
+      node.setAttribute('aria-label', t('sceneLabel', index + 1, name, clock(scene.start, 1), clock(end, 1)));
+      node.lastChild.textContent = name;
+    });
     edits.zooms.forEach((zoom) => {
       const node = this.node(`zoom ${zoom.id}`, this.zooms, (n) => {
         n.dataset.zoom = zoom.id;
@@ -176,6 +195,11 @@ export class Timeline {
     this.hint.hidden = edits.zooms.length > 0;
     this.edges.start.style.width = this.percent(edits.trimStart);
     this.edges.end.style.width = this.percent(this.duration - edits.trimEnd);
+  }
+
+  /** Scène sous la tête de lecture : c'est elle que règle le panneau. */
+  setScene(id) {
+    for (const node of this.scenes.children) node.classList.toggle('current', node.dataset.scene === id);
   }
 
   setTime(time, playing) {

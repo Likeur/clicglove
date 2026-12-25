@@ -1,6 +1,7 @@
 // Aperçu en direct du montage. Même dessin que l'export ; les images viennent des lecteurs vidéo de Chrome.
 import { failure } from './text.js';
-import { cameraTime, finalDuration, keptRanges, toFinal, toSource } from './montage.js';
+import { cameraTime, finalDuration, keptRanges, sceneAt, toFinal, toSource } from './montage.js';
+import { arrange, layoutPath } from './layout.js';
 import { canvasSize, Painter } from './paint.js';
 import { cameraPath } from './scene.js';
 import { frameTimes } from './render.js';
@@ -36,31 +37,47 @@ export class Preview {
     Object.assign(canvas, canvasSize(project, 1600));
     preview.painter = new Painter(canvas.getContext('2d', { alpha: false }));
     // Une image cherchée à l'arrêt arrive plus tard : on redessine à ce moment-là.
-    for (const video of [screen, camera]) video?.addEventListener('seeked', () => { if (!preview.playing) preview.seek(preview.time); });
+    for (const video of [screen, camera]) video?.addEventListener('seeked', () => { preview.refresh(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) preview.pause(); });
     return preview;
   }
 
   setEdits(edits) {
-    if (edits.zooms !== this.edits?.zooms || edits.clips !== this.edits.clips || edits.trimStart !== this.edits.trimStart || edits.trimEnd !== this.edits.trimEnd) {
+    const changed = (...names) => names.some((name) => edits[name] !== this.edits?.[name]);
+    const cut = changed('clips', 'trimStart', 'trimEnd');
+    if (cut) {
       this.ranges = keptRanges(edits, this.project.duration);
-      this.path = cameraPath(this.project.pointer, edits.zooms, frameTimes(this.ranges, FPS), FPS);
+      this.times = frameTimes(this.ranges, FPS);
     }
+    if (cut || changed('zooms')) this.path = cameraPath(this.project.pointer, edits.zooms, this.times, FPS);
+    if (cut || changed('scenes', 'look')) this.places = layoutPath(edits, this.aspect, this.times, FPS);
     this.edits = edits;
     this.draw();
   }
 
+  get aspect() { return this.canvas.width / this.canvas.height; }
   get length() { return finalDuration(this.ranges); }
   /** Place dans la vidéo finale, ou `null` dans un passage supprimé. */
   get finalTime() { return toFinal(this.ranges, this.time); }
 
   seek(time) {
     this.time = clamp(time, 0, this.project.duration);
-    if (!this.playing) {
-      this.follow(false);
-      this.draw();
-    }
+    this.settled = false;
+    this.refresh();
     this.onTime(this.time);
+  }
+
+  refresh() {
+    if (this.playing) return;
+    this.follow(false);
+    this.draw();
+  }
+
+  /** Montre la disposition une fois en place, pour voir ce qu'on choisit même au tout début d'une scène. */
+  settle() {
+    if (this.playing) return;
+    this.settled = true;
+    this.draw();
   }
 
   /** Aligne les lecteurs sur le temps du montage. Ne corrige en route que les vrais écarts. */
@@ -85,6 +102,7 @@ export class Preview {
     const last = this.ranges.at(-1);
     if (this.time >= last.end - 0.05) this.time = this.ranges[0].start;
     this.playing = true;
+    this.settled = false;
     this.before = null;
     this.follow(true);
     this.request = requestAnimationFrame((now) => this.tick(now));
@@ -116,13 +134,17 @@ export class Preview {
   }
 
   draw() {
+    // Pendant un saut, l'image d'avant reste affichée : `seeked` redessinera, au lieu d'un éclair noir.
+    if ([this.screen, this.camera].some((video) => video?.seeking && video.readyState < 2)) return;
     // Juste à la fin du montage, on garde le cadrage de la dernière image.
     const end = this.ranges.at(-1).end;
     const final = Math.abs(this.time - end) < 1e-6 ? this.length : this.finalTime;
-    const view = final === null ? WHOLE : this.path(Math.floor(final * FPS + 1e-6));
+    const index = Math.floor(final * FPS + 1e-6);
+    const view = final === null ? WHOLE : this.path(index);
+    const place = final === null || this.settled ? arrange(sceneAt(this.edits, this.time), this.edits.look.margin, this.aspect) : this.places(index);
     const local = this.camera ? cameraTime(this.project, this.time) : -1;
     const face = local >= 0 && local <= this.camera.duration + 0.5 ? drawable(this.camera) : null;
-    this.painter.paint({ screen: drawable(this.screen), face, view, look: this.edits.look });
+    this.painter.paint({ screen: drawable(this.screen), face, view, place, backdrop: this.edits.look.backdrop });
   }
 
   /** Heure d'origine de l'image finale la plus proche, décalée de `count` images. */

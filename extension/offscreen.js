@@ -28,7 +28,7 @@ function frameSize(view) {
 async function prepare({ camera, mic, view }) {
   if (session) throw failure('alreadyRecording');
   release();
-  const warming = VideoTake.ready({ ...frameSize(view), bitrate: 16_000_000, fps: 60 });
+  const warming = VideoTake.ready({ ...frameSize(view), bitrate: 12_000_000, fps: 60 });
   warming.catch(() => {});
   const reach = async (label, constraints) => {
     let late = false;
@@ -49,7 +49,7 @@ async function prepare({ camera, mic, view }) {
     if (camera) devices.camera = await reach('camera', { video: { ...device(camera.id), width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
     if (devices.camera) {
       const size = devices.camera.getVideoTracks()[0].getSettings();
-      encoders.camera = await VideoTake.ready({ width: even(size.width), height: even(size.height), bitrate: 5_000_000, fps: 30 });
+      encoders.camera = await VideoTake.ready({ width: even(size.width), height: even(size.height), bitrate: 3_000_000, fps: 30 });
     }
     if (mic) devices.mic = await reach('mic', { audio: { ...device(mic.id), echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     encoders.screen = await warming;
@@ -97,6 +97,8 @@ async function start({ streamId, view, tabId }) {
   const current = { tabId, width, height, pointer: [], lost: false, stopping: false, takes: {} };
   session = current;
   const { takes } = current;
+  // La vidéo créée depuis l'enregistrement précédent ne resservira plus.
+  await remove('final.mp4');
   if (devices.camera) {
     const camera = devices.camera.getVideoTracks()[0];
     const size = camera.getSettings();

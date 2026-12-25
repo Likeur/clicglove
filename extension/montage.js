@@ -3,6 +3,7 @@ import { zoomRanges } from './scene.js';
 
 export const MIN_CLIP = 0.1;
 export const MIN_ZOOM = 0.3;
+export const MIN_SCENE = 0.3;
 const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
 const byStart = (a, b) => a.start - b.start;
 
@@ -12,8 +13,21 @@ export function initial(project) {
     trimEnd: project.duration,
     clips: [{ start: 0, removed: false }],
     zooms: zoomRanges(project.pointer, project.duration).map((range, index) => ({ id: `z${index}`, ...range, level: 1.8 })),
-    look: { margin: 0.06, shape: 'circle', corner: 'bottom-right' }
+    scenes: [firstScene(project)],
+    look: { margin: 0.06, backdrop: 'ember' }
   };
+}
+
+function firstScene(project, values) {
+  return { id: 's0', start: 0, layout: project.camera ? 'bubble' : 'screen', shape: 'circle', corner: 'bottom-right', ...values };
+}
+
+/** Montage enregistré avant l'arrivée des scènes : forme et place de la caméra valaient pour toute la vidéo. */
+export function upgrade(edits, project) {
+  if (edits.scenes) return edits;
+  const { margin, shape, corner } = edits.look;
+  const scene = firstScene(project, { corner, ...(shape ? { shape } : { layout: 'screen' }) });
+  return { ...edits, scenes: [scene], look: { margin, backdrop: 'ember' } };
 }
 
 export const clipEnd = (edits, index, duration) => edits.clips[index + 1]?.start ?? duration;
@@ -110,3 +124,32 @@ export function addZoom(edits, time, duration, id = crypto.randomUUID()) {
 }
 
 export const removeZoom = (edits, id) => ({ ...edits, zooms: edits.zooms.filter((zoom) => zoom.id !== id) });
+
+export const sceneAt = (edits, time) => edits.scenes.findLast((scene) => scene.start <= time + 1e-6) ?? edits.scenes[0];
+export const sceneEnd = (edits, index, duration) => edits.scenes[index + 1]?.start ?? duration;
+
+export function changeScene(edits, id, values) {
+  return { ...edits, scenes: edits.scenes.map((scene) => (scene.id === id ? { ...scene, ...values } : scene)) };
+}
+
+/** Ouvre une scène à `time`, réglée comme celle qu'elle partage en deux. Rend `null` trop près d'une autre. */
+export function addScene(edits, time, duration, id = crypto.randomUUID()) {
+  const scene = sceneAt(edits, time);
+  const index = edits.scenes.indexOf(scene);
+  if (time - scene.start < MIN_SCENE || sceneEnd(edits, index, duration) - time < MIN_SCENE) return null;
+  return { ...edits, scenes: edits.scenes.toSpliced(index + 1, 0, { ...scene, id, start: time }) };
+}
+
+/** Déplace le début d'une scène entre ses voisines. La première part toujours de zéro. */
+export function moveScene(edits, id, time, duration) {
+  const index = edits.scenes.findIndex((scene) => scene.id === id);
+  if (index < 1) return edits;
+  return changeScene(edits, id, { start: clamp(time, edits.scenes[index - 1].start + MIN_SCENE, sceneEnd(edits, index, duration) - MIN_SCENE) });
+}
+
+/** La scène d'avant prend la place, ou celle d'après pour la première. Il en reste toujours une. */
+export function removeScene(edits, id) {
+  if (edits.scenes.length < 2) return edits;
+  const [first, ...rest] = edits.scenes.filter((scene) => scene.id !== id);
+  return { ...edits, scenes: [{ ...first, start: 0 }, ...rest] };
+}

@@ -9,10 +9,13 @@
     "vendor": "node scripts/vendor.mjs",
     "icons": "node scripts/icons.mjs",
     "images": "node scripts/images.mjs en && node scripts/images.mjs fr",
+    "site": "node scripts/site.mjs",
     "pack": "node scripts/pack.mjs",
     "test": "node test/e2e.mjs accorde & A=$!; node test/e2e.mjs refuse & B=$!; node --test test/*.test.mjs; C=$?; wait $A; A=$?; wait $B; B=$?; exit $((A + B + C))"
   },
   "devDependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/bagel-fat-one": "^5.3.1",
     "mediabunny": "^1.66.8",
     "puppeteer-core": "^26.3.0"
   }

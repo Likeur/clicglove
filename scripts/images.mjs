@@ -103,7 +103,11 @@ try {
     return (project.pointer.findLast((e) => e.type === 'down').time - 0.4) / project.duration;
   });
   const ruler = await editor.$eval('.ruler', (e) => { const b = e.getBoundingClientRect(); return [b.left, b.width, b.top + b.height / 2]; });
-  await editor.click('.zooms .block');
+  // Une deuxième scène, côte à côte, pour la fin.
+  await editor.mouse.click(ruler[0] + ruler[1] * Math.min(at + 0.16, 0.9), ruler[2]);
+  await editor.keyboard.press('s');
+  await editor.keyboard.press('2');
+  await editor.keyboard.press('Escape');
   await editor.mouse.click(ruler[0] + ruler[1] * at, ruler[2]);
   await wait(500);
   await editor.screenshot({ path: `${out}1-editor.png` });
