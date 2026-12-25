@@ -1,18 +1,40 @@
 # Clicglove
 
-[English](README.md)
+[English](README.md) · [Site](https://likeur.github.io/clicglove/fr/) · [Changelog](CHANGELOG.md)
 
 Une extension Chrome qui filme un onglet et en fait une démo : elle zoome sur tes clics, remplace le curseur par un curseur cartoon et montre ta caméra dans une bulle. Rien ne quitte ton ordinateur.
 
 ![L'éditeur de Clicglove](store/fr/1-editor.png)
 
-## Essayer
+## Points forts
 
-1. Télécharge ce dépôt, ouvre `chrome://extensions` et active le mode développeur.
-2. Clique sur « Charger l'extension non empaquetée », puis choisis le dossier `extension/`.
-3. Sur un site, clique sur l'icône, choisis caméra et micro, puis « Filmer cet onglet ». Reclique sur l'icône pour mettre en pause, reprendre ou arrêter.
+- **Zooms automatiques** : le cadre se rapproche quand tu cliques et suit la souris.
+- **Curseur cartoon** : 20 formes, choisies selon la page.
+- **Ta caméra et ta voix** : en bulle, à côté de la page ou en plein écran.
+- **Pause et reprise** pendant l'enregistrement.
+- **Un éditeur** : coupes, zooms, scènes, six dispositions et 18 fonds.
+- **Export en MP4**, sans filigrane, sans compte et sans limite de durée.
 
-Raccourcis pendant l'enregistrement : `Alt+Maj+P` met en pause et reprend, `Alt+Maj+S` arrête (`⌥⇧P` et `⌥⇧S` sur Mac). Ils se changent dans `chrome://extensions/shortcuts`. Rien n'est filmé en pause, et l'éditeur commence un nouveau plan à chaque reprise.
+## Installer
+
+Il faut Chrome 116 ou plus récent, sur ordinateur.
+
+1. Télécharge [clicglove.zip](https://likeur.github.io/clicglove/clicglove.zip) et décompresse-le.
+2. Ouvre `chrome://extensions` et active le mode développeur.
+3. Clique sur « Charger l'extension non empaquetée », puis choisis le dossier décompressé `clicglove`.
+
+Pour mettre à jour, remplace le contenu de ce dossier par la nouvelle version, puis clique sur la flèche de rechargement de Clicglove.
+
+## Enregistrer
+
+Sur un site, clique sur l'icône, choisis caméra et micro, puis « Filmer cet onglet ». Reclique sur l'icône pour ouvrir un petit menu, qui n'apparaît jamais dans la vidéo :
+
+| Action | Raccourci | Sur Mac |
+|---|---|---|
+| Mettre en pause ou reprendre | `Alt+Maj+P` | `⌥⇧P` |
+| Arrêter et ouvrir l'éditeur | `Alt+Maj+S` | `⌥⇧S` |
+
+Rien n'est enregistré en pause : ni l'image, ni ta voix, ni tes clics. L'éditeur commence un nouveau plan à chaque reprise, pour couper facilement autour d'une pause. Les raccourcis se changent dans `chrome://extensions/shortcuts`.
 
 ## Montage
 
@@ -40,13 +62,18 @@ L'éditeur s'ouvre à la fin de l'enregistrement et retient ton travail.
 Il n'y a rien à compiler : `extension/` est l'extension. Les commentaires du code sont en anglais.
 
 - `npm install`, puis `npm test`. Les tests pilotent un vrai Chromium ; `CHROME=/chemin/vers/chrome` en choisit un autre.
-- `npm run pack` crée dans `dist/` le paquet pour le Chrome Web Store.
+- `npm run pack` crée le paquet pour le Chrome Web Store dans `dist/` et le ZIP proposé sur le site.
 - `npm run icons` et `npm run images` redessinent les icônes et les images de la fiche.
 - `npm run site` recrée le site dans `docs/`, dans les deux langues. Son style et son script se modifient directement là.
 
 ## Contribuer
 
-Idées, bugs et pull requests sont les bienvenus : voir [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais). Les changements sont dans le [changelog](CHANGELOG.md).
+Idées, bugs et pull requests sont les bienvenus. Ces pages sont en anglais.
+
+- [Guide de contribution](CONTRIBUTING.md) : installer le projet, s'y retrouver dans le code, proposer un changement.
+- [Signaler un bug ou proposer une idée](https://github.com/Likeur/clicglove/issues/new/choose).
+- [Signaler une faille de sécurité](SECURITY.md) en privé.
+- [Code de conduite](CODE_OF_CONDUCT.md).
 
 ## Licence
 

@@ -51,7 +51,7 @@ node --test test/montage.test.mjs test/pauses.test.mjs test/text.test.mjs
 - **Dependencies:** the extension has only one, Mediabunny. Please don't edit `extension/vendor/`; use `npm run vendor` to update it.
 - **Texts:** every interface text goes in both `_locales/en` and `_locales/fr`. If you don't speak one of them, say so and we'll help.
 - **Preview and export** must stay identical: both draw through `paint.js`.
-- **Website:** `docs/index.html`, `docs/fr/index.html` and `docs/cursor.js` are generated. Edit `scripts/site.mjs`, then run `npm run site`.
+- **Website:** `docs/index.html`, `docs/fr/index.html`, `docs/cursor.js` and `docs/clicglove.zip` are generated. Edit `scripts/site.mjs`, then run `npm run site`.
 - Write code comments and commit messages in English.
 
 ## Send a pull request

@@ -9,7 +9,7 @@
     "vendor": "node scripts/vendor.mjs",
     "icons": "node scripts/icons.mjs",
     "images": "node scripts/images.mjs en && node scripts/images.mjs fr",
-    "site": "node scripts/site.mjs",
+    "site": "node scripts/pack.mjs && node scripts/site.mjs",
     "pack": "node scripts/pack.mjs",
     "test": "node test/e2e.mjs granted & A=$!; node test/e2e.mjs denied & B=$!; node test/pause.mjs & P=$!; node --test test/*.test.mjs; C=$?; wait $A; A=$?; wait $B; B=$?; wait $P; P=$?; exit $((A + B + C + P))"
   },

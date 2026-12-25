@@ -1,7 +1,7 @@
 // Presentation website, served from docs/: node scripts/site.mjs
 // Writes the page in both languages and copies what it takes from the extension.
 import { createHash } from 'node:crypto';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 
 /** Address of the Chrome Web Store listing; empty until the extension is there. */
 const STORE = '';
@@ -10,6 +10,9 @@ const HOME = 'https://likeur.github.io/clicglove/';
 
 const root = new URL('../', import.meta.url).pathname;
 const docs = `${root}docs/`;
+// The ZIP is made by scripts/pack.mjs, which `npm run site` runs first.
+const VERSION = JSON.parse(readFileSync(`${root}extension/manifest.json`)).version;
+const ZIP_SIZE = Math.round(statSync(`${docs}clicglove.zip`).size / 1000);
 const FACE = `<svg viewBox="310 60 660 660" preserveAspectRatio="xMidYMax" aria-hidden="true"><rect width="1280" height="720" fill="#bfe3d2"/>
 <path d="M380 720q20-190 260-190t260 190z" fill="#e34536"/><rect x="585" y="440" width="110" height="130" rx="50" fill="#a9683f"/><ellipse cx="640" cy="320" rx="150" ry="178" fill="#bd7a4c"/>
 <path d="M480 330q-30-220 160-220t160 220q-30-120-90-140-120 40-200 10-20 40-30 130z" fill="#241a17"/><g class="eyes"><circle cx="585" cy="325" r="15" fill="#241a17"/><circle cx="695" cy="325" r="15" fill="#241a17"/></g>
@@ -47,8 +50,8 @@ function page(language) {
   const steps = STORE
     ? [[t('Add the extension', "Ajoute l'extension"), t(`Open <a href="${STORE}">its Chrome Web Store page</a> and click “Add to Chrome”.`, `Ouvre <a href="${STORE}">sa page du Chrome Web Store</a> et clique sur « Ajouter à Chrome ».`)]]
     : [
-      [t('Download', 'Télécharge'), t(`Get <a href="${REPO}/archive/refs/heads/main.zip">the ZIP from GitHub</a> and unzip it.`, `Récupère <a href="${REPO}/archive/refs/heads/main.zip">le ZIP sur GitHub</a>, puis décompresse-le.`)],
-      [t('Load it in Chrome', 'Charge-la dans Chrome'), t('Go to <code>chrome://extensions</code>, turn on developer mode, click “Load unpacked” and pick the <code>extension</code> folder.', "Va sur <code>chrome://extensions</code>, active le mode développeur, clique sur « Charger l'extension non empaquetée » et choisis le dossier <code>extension</code>.")]
+      [t('Download', 'Télécharge'), t(`Get <a href="${asset('clicglove.zip')}" download="clicglove.zip">the Clicglove ZIP</a> (version ${VERSION}, ${ZIP_SIZE} KB) and unzip it.`, `Récupère <a href="${asset('clicglove.zip')}" download="clicglove.zip">le ZIP de Clicglove</a> (version ${VERSION}, ${ZIP_SIZE} Ko), puis décompresse-le.`)],
+      [t('Load it in Chrome', 'Charge-la dans Chrome'), t('Go to <code>chrome://extensions</code>, turn on developer mode, click “Load unpacked” and pick the unzipped <code>clicglove</code> folder.', "Va sur <code>chrome://extensions</code>, active le mode développeur, clique sur « Charger l'extension non empaquetée » et choisis le dossier décompressé <code>clicglove</code>.")]
     ];
   steps.push([t('Record', 'Filme'), t('On any website, click the Clicglove icon, then “Record this tab”. Click the icon again to pause or stop. When you stop, the editor opens.', "Sur un site, clique sur l'icône Clicglove, puis sur « Filmer cet onglet ». Reclique sur l'icône pour mettre en pause ou arrêter. À l'arrêt, l'éditeur s'ouvre.")]);
 

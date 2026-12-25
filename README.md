@@ -1,18 +1,40 @@
 # Clicglove
 
-[Français](README.fr.md)
+[Français](README.fr.md) · [Website](https://likeur.github.io/clicglove/) · [Changelog](CHANGELOG.md)
 
 A Chrome extension that records a tab and turns it into a demo: it zooms in on your clicks, replaces the cursor with a cartoon one and shows your camera in a bubble. Nothing leaves your computer.
 
 ![The Clicglove editor](store/en/1-editor.png)
 
-## Try it
+## Highlights
 
-1. Download this repository, open `chrome://extensions` and turn on developer mode.
-2. Click “Load unpacked” and choose the `extension/` folder.
-3. On any website, click the icon, choose camera and microphone, then “Record this tab”. Click the icon again to pause, resume or stop.
+- **Automatic zooms** that move in when you click and follow the mouse.
+- **A cartoon cursor** with 20 shapes, picked to match the page.
+- **Your camera and voice**, in a bubble, beside the page or full screen.
+- **Pause and resume** while recording.
+- **An editor** with cuts, zooms, scenes, six layouts and 18 backdrops.
+- **MP4 export** with no watermark, account or time limit.
 
-Shortcuts while recording: `Alt+Shift+P` pauses and resumes, `Alt+Shift+S` stops (`⌥⇧P` and `⌥⇧S` on a Mac). Change them in `chrome://extensions/shortcuts`. Nothing is recorded during a pause, and the editor starts a new clip each time you resume.
+## Install
+
+You need Chrome 116 or later, on a computer.
+
+1. Download [clicglove.zip](https://likeur.github.io/clicglove/clicglove.zip) and unzip it.
+2. Open `chrome://extensions` and turn on developer mode.
+3. Click “Load unpacked” and choose the unzipped `clicglove` folder.
+
+To update, replace the contents of that folder with the new version, then click the reload arrow on the Clicglove card.
+
+## Recording
+
+On any website, click the icon, choose camera and microphone, then “Record this tab”. Click the icon again for a small menu, which is never in the video:
+
+| Action | Shortcut | On a Mac |
+|---|---|---|
+| Pause or resume | `Alt+Shift+P` | `⌥⇧P` |
+| Stop and open the editor | `Alt+Shift+S` | `⌥⇧S` |
+
+Nothing is recorded during a pause: no picture, voice or clicks. The editor starts a new clip each time you resume, so you can easily trim around a pause. Change the shortcuts in `chrome://extensions/shortcuts`.
 
 ## Editing
 
@@ -40,13 +62,18 @@ The editor opens when recording stops and remembers your work.
 There is no build step: `extension/` is the extension.
 
 - `npm install`, then `npm test`. The tests drive a real Chromium; `CHROME=/path/to/chrome` chooses another one.
-- `npm run pack` creates the Chrome Web Store package in `dist/`.
+- `npm run pack` creates the Chrome Web Store package in `dist/` and the ZIP offered on the website.
 - `npm run icons` and `npm run images` redraw the icons and the store images.
 - `npm run site` rebuilds the website in `docs/` in both languages. Its styles and script are edited there directly.
 
 ## Contributing
 
-Ideas, bug reports and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in the [changelog](CHANGELOG.md).
+Ideas, bug reports and pull requests are welcome.
+
+- [Contributing guide](CONTRIBUTING.md): set up the project, find your way around the code, send a change.
+- [Report a bug or suggest an idea](https://github.com/Likeur/clicglove/issues/new/choose).
+- [Report a security problem](SECURITY.md) privately.
+- [Code of conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 
