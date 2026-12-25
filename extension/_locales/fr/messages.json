@@ -1,0 +1,329 @@
+{
+  "lang": {
+    "message": "fr"
+  },
+  "description": {
+    "message": "Filme un onglet : zooms automatiques sur les clics, curseur cartoon, caméra en bulle. Tout reste sur ton ordinateur."
+  },
+  "camera": {
+    "message": "Caméra"
+  },
+  "mic": {
+    "message": "Micro"
+  },
+  "cameraPreview": {
+    "message": "Aperçu de la caméra"
+  },
+  "cameraChoice": {
+    "message": "Choix de la caméra"
+  },
+  "micChoice": {
+    "message": "Choix du micro"
+  },
+  "record": {
+    "message": "Filmer cet onglet"
+  },
+  "starting": {
+    "message": "Démarrage…"
+  },
+  "lastRecording": {
+    "message": "Dernier enregistrement"
+  },
+  "cameraSilent": {
+    "message": "La caméra ne répond pas. Vérifie qu'aucune autre app ne l'utilise."
+  },
+  "pageForbidden": {
+    "message": "Chrome interdit de filmer cette page. Essaie sur un site."
+  },
+  "stopRecording": {
+    "message": "Arrêter l'enregistrement"
+  },
+  "recordingFailed": {
+    "message": "L'enregistrement a échoué : $1"
+  },
+  "alreadyRecording": {
+    "message": "Un enregistrement est déjà en cours."
+  },
+  "cameraTimeout": {
+    "message": "La caméra ne répond pas. Si ton système demande une autorisation, accepte-la puis réessaie."
+  },
+  "micTimeout": {
+    "message": "Le micro ne répond pas. Si ton système demande une autorisation, accepte-la puis réessaie."
+  },
+  "cameraBlocked": {
+    "message": "Caméra bloquée. Autorise l'accès, dans Chrome et dans les réglages du système."
+  },
+  "micBlocked": {
+    "message": "Micro bloqué. Autorise l'accès, dans Chrome et dans les réglages du système."
+  },
+  "cameraBusy": {
+    "message": "Caméra indisponible. Vérifie qu'aucune autre app ne l'utilise."
+  },
+  "micBusy": {
+    "message": "Micro indisponible. Vérifie qu'aucune autre app ne l'utilise."
+  },
+  "noFrames": {
+    "message": "Aucune image reçue de l'onglet."
+  },
+  "encoderStuck": {
+    "message": "L'encodeur vidéo n'a pas démarré."
+  },
+  "noAudioEncoder": {
+    "message": "Ce navigateur ne sait pas encoder le son."
+  },
+  "cameraFroze": {
+    "message": "La caméra s'est figée pendant $1 s."
+  },
+  "cameraStopped": {
+    "message": "La caméra s'est interrompue."
+  },
+  "micStopped": {
+    "message": "Le micro s'est interrompu."
+  },
+  "unreadable": {
+    "message": "Un des fichiers de l'enregistrement est illisible."
+  },
+  "noVideoTrack": {
+    "message": "L'enregistrement ne contient pas d'image."
+  },
+  "welcomeTitle": {
+    "message": "Bienvenue dans Clicglove"
+  },
+  "welcomeReady": {
+    "message": "Clicglove est prêt"
+  },
+  "welcomeHow": {
+    "message": "Ouvre un site, clique sur l'icône Clicglove, puis sur « Filmer cet onglet ». Un nouveau clic sur l'icône arrête l'enregistrement."
+  },
+  "welcomeCamera": {
+    "message": "Ta caméra et ta voix"
+  },
+  "welcomeCameraText": {
+    "message": "Ta caméra apparaît dans une bulle que tu places après l'enregistrement. Tu peux l'activer ou la couper avant chaque vidéo."
+  },
+  "allowDevices": {
+    "message": "Autoriser la caméra et le micro"
+  },
+  "welcomeSites": {
+    "message": "Tes démos passent d'un site à l'autre ?"
+  },
+  "welcomeSitesText": {
+    "message": "Pour garder le zoom et le curseur après un changement de site, ou dans une vidéo YouTube intégrée à une page, Clicglove doit pouvoir suivre la souris partout. Chrome va parler de « lire et modifier vos données » : Clicglove relève seulement la souris et l'heure des frappes, pendant l'enregistrement, et rien ne quitte ton ordinateur."
+  },
+  "followEverywhere": {
+    "message": "Suivre la souris sur tous les sites"
+  },
+  "welcomeWithout": {
+    "message": "Sans cet accès, tout marche tant que tu restes sur le même site."
+  },
+  "accessGranted": {
+    "message": "Accès accordé."
+  },
+  "devicesAllowed": {
+    "message": "Caméra et micro autorisés."
+  },
+  "cameraOnly": {
+    "message": "Caméra autorisée, micro bloqué."
+  },
+  "micOnly": {
+    "message": "Micro autorisé, caméra bloquée."
+  },
+  "devicesDenied": {
+    "message": "Accès refusé. Clique sur l'icône à gauche de l'adresse pour le rétablir, et vérifie les réglages du système."
+  },
+  "editorTitle": {
+    "message": "Clicglove : montage"
+  },
+  "undo": {
+    "message": "Annuler"
+  },
+  "redo": {
+    "message": "Rétablir"
+  },
+  "undoTip": {
+    "message": "Annuler (⌘Z ou Ctrl+Z)"
+  },
+  "redoTip": {
+    "message": "Rétablir (⇧⌘Z ou Ctrl+Maj+Z)"
+  },
+  "createVideo": {
+    "message": "Créer la vidéo"
+  },
+  "videoPreview": {
+    "message": "Aperçu de la vidéo"
+  },
+  "removedPart": {
+    "message": "Passage supprimé : il ne sera pas dans la vidéo."
+  },
+  "zoomSelected": {
+    "message": "Zoom sélectionné"
+  },
+  "magnification": {
+    "message": "Grossissement"
+  },
+  "removeZoom": {
+    "message": "Supprimer ce zoom"
+  },
+  "clipSelected": {
+    "message": "Plan sélectionné"
+  },
+  "removeClip": {
+    "message": "Supprimer ce plan"
+  },
+  "restoreClip": {
+    "message": "Rétablir ce plan"
+  },
+  "seconds": {
+    "message": "$1 s"
+  },
+  "secondsRemoved": {
+    "message": "$1 s, supprimé"
+  },
+  "look": {
+    "message": "Habillage"
+  },
+  "background": {
+    "message": "Fond"
+  },
+  "gradient": {
+    "message": "Dégradé"
+  },
+  "noMargin": {
+    "message": "Sans marge"
+  },
+  "round": {
+    "message": "Ronde"
+  },
+  "square": {
+    "message": "Carrée"
+  },
+  "rectangle": {
+    "message": "Rectangle"
+  },
+  "hidden": {
+    "message": "Masquée"
+  },
+  "position": {
+    "message": "Position"
+  },
+  "bottomRight": {
+    "message": "En bas à droite"
+  },
+  "bottomLeft": {
+    "message": "En bas à gauche"
+  },
+  "topRight": {
+    "message": "En haut à droite"
+  },
+  "topLeft": {
+    "message": "En haut à gauche"
+  },
+  "play": {
+    "message": "Lire"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "playTip": {
+    "message": "Espace"
+  },
+  "split": {
+    "message": "Couper"
+  },
+  "splitTip": {
+    "message": "Touche C"
+  },
+  "addZoom": {
+    "message": "Ajouter un zoom"
+  },
+  "addZoomTip": {
+    "message": "Touche Z"
+  },
+  "enlarge": {
+    "message": "Agrandir"
+  },
+  "saveMp4": {
+    "message": "Enregistrer le MP4"
+  },
+  "replacedTitle": {
+    "message": "Un nouvel enregistrement a remplacé celui-ci"
+  },
+  "replacedText": {
+    "message": "Clicglove garde seulement le dernier."
+  },
+  "openNew": {
+    "message": "Ouvrir le nouveau"
+  },
+  "editsNotSaved": {
+    "message": "Le montage n'a pas pu être enregistré."
+  },
+  "splitTooClose": {
+    "message": "Trop près d'un bord ou d'une autre coupe."
+  },
+  "zoomNoRoom": {
+    "message": "Pas de place ici : il y a déjà un zoom, ou il est trop proche."
+  },
+  "keepOneClip": {
+    "message": "Il faut garder au moins un plan."
+  },
+  "creating": {
+    "message": "Création de la vidéo"
+  },
+  "percent": {
+    "message": "$1 %"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "videoReady": {
+    "message": "Vidéo prête"
+  },
+  "videoDetails": {
+    "message": "$1, $2 Mo, créée en $3 s."
+  },
+  "creationFailed": {
+    "message": "La création a échoué"
+  },
+  "trackingLost": {
+    "message": "Le suivi de la souris s'est arrêté en changeant de site : la suite n'a pas de zoom automatique."
+  },
+  "accessNext": {
+    "message": "Accès accordé pour les prochains enregistrements."
+  },
+  "noRecording": {
+    "message": "Aucun enregistrement. Ouvre un onglet, puis clique sur l'icône Clicglove."
+  },
+  "editorFailed": {
+    "message": "Le montage ne s'ouvre pas : $1"
+  },
+  "noZooms": {
+    "message": "Aucun zoom. Place la tête de lecture et appuie sur Z."
+  },
+  "videoStart": {
+    "message": "Début de la vidéo"
+  },
+  "videoEnd": {
+    "message": "Fin de la vidéo"
+  },
+  "clip": {
+    "message": "Plan $1"
+  },
+  "removed": {
+    "message": "Supprimé"
+  },
+  "clipLabel": {
+    "message": "Plan $1, de $2 à $3"
+  },
+  "clipLabelRemoved": {
+    "message": "Plan $1, de $2 à $3, supprimé"
+  },
+  "zoomLabel": {
+    "message": "Zoom $1 fois, de $2 à $3"
+  },
+  "welcomePrivacy": {
+    "message": "Pendant l'enregistrement, Clicglove relève la position de la souris et l'heure des frappes, jamais la touche. La vidéo, ta caméra et ces relevés restent sur cet ordinateur."
+  }
+}

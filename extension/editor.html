@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title data-t="editorTitle"></title>
+<link rel="stylesheet" href="editor.css">
+<header>
+  <h1>Clicglove</h1>
+  <p id="status" role="status"></p>
+  <button id="undo" class="quiet" data-t-title="undoTip" disabled data-t="undo"></button>
+  <button id="redo" class="quiet" data-t-title="redoTip" disabled data-t="redo"></button>
+  <button id="export" class="main" disabled data-t="createVideo"></button>
+</header>
+<main id="editor" hidden>
+  <section class="stage">
+    <canvas id="canvas" data-t-aria-label="videoPreview"></canvas>
+    <p id="cut" hidden data-t="removedPart"></p>
+  </section>
+  <aside>
+    <section id="zoom" hidden>
+      <h2 data-t="zoomSelected"></h2>
+      <label><span data-t="magnification"></span> <output id="levelText"></output>
+        <input type="range" id="level" min="1.2" max="3" step="0.1"></label>
+      <button id="removeZoom" class="quiet" data-t="removeZoom"></button>
+    </section>
+    <section id="clip" hidden>
+      <h2 data-t="clipSelected"></h2>
+      <p id="clipText"></p>
+      <button id="removeClip" class="quiet"></button>
+    </section>
+    <form id="look">
+      <h2 data-t="look"></h2>
+      <label><span data-t="background"></span> <select name="margin"><option value="0.06" data-t="gradient"></option><option value="0" data-t="noMargin"></option></select></label>
+      <label class="camera"><span data-t="camera"></span> <select name="shape"><option value="circle" data-t="round"></option><option value="square" data-t="square"></option><option value="rectangle" data-t="rectangle"></option><option value="" data-t="hidden"></option></select></label>
+      <label class="camera"><span data-t="position"></span> <select name="corner"><option value="bottom-right" data-t="bottomRight"></option><option value="bottom-left" data-t="bottomLeft"></option><option value="top-right" data-t="topRight"></option><option value="top-left" data-t="topLeft"></option></select></label>
+    </form>
+    <div id="notes"></div>
+    <button id="access" class="quiet" hidden data-t="followEverywhere"></button>
+  </aside>
+  <section class="bench">
+    <div class="tools">
+      <button id="play" class="quiet" data-t-title="playTip" data-t="play"></button>
+      <span id="time"></span>
+      <button id="split" class="quiet" data-t-title="splitTip" data-t="split"></button>
+      <button id="addZoom" class="quiet" data-t-title="addZoomTip" data-t="addZoom"></button>
+      <label class="scale"><span data-t="enlarge"></span> <input type="range" id="scale" min="1" max="12" step="0.5" value="1"></label>
+    </div>
+    <div id="timeline"></div>
+  </section>
+</main>
+<dialog id="making" aria-labelledby="makingTitle">
+  <h2 id="makingTitle"></h2>
+  <progress id="progress" max="1" value="0"></progress>
+  <p id="makingText" role="status"></p>
+  <div class="actions">
+    <button id="close" class="quiet"></button>
+    <a id="save" class="main" download="clicglove.mp4" hidden data-t="saveMp4"></a>
+  </div>
+</dialog>
+<dialog id="replaced">
+  <h2 data-t="replacedTitle"></h2>
+  <p data-t="replacedText"></p>
+  <div class="actions"><button id="reload" class="main" data-t="openNew"></button></div>
+</dialog>
+<script type="module" src="editor.js"></script>
+</html>

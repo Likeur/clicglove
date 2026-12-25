@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<title>Clicglove</title>
+<style>
+  body { margin: 0; width: 300px; background: #171412; color: #f5f0e6; font: 14px/1.5 system-ui; }
+  main { display: grid; gap: 14px; padding: 16px; }
+  video { width: 132px; height: 132px; margin: 0 auto; object-fit: cover; border-radius: 50%; border: 4px solid #f7f2eb; transform: scaleX(-1); background: #292521; }
+  .row { display: grid; gap: 6px; }
+  .row label { display: flex; justify-content: space-between; align-items: center; font-weight: 600; cursor: pointer; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: #e34536; }
+  select { font: inherit; width: 100%; color: #f5f0e6; background: #292521; border: 1px solid #ffffff24; border-radius: 8px; padding: 6px 8px; }
+  button { font: inherit; font-weight: 600; background: #e34536; color: #fff; border: 0; border-radius: 8px; padding: 10px; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  a { color: #a89c8c; text-align: center; }
+  p { margin: 0; color: #e8ab66; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid #e8ab66; outline-offset: 2px; }
+</style>
+<main>
+  <video id="preview" muted autoplay playsinline hidden data-t-aria-label="cameraPreview"></video>
+  <div class="row">
+    <label><span data-t="camera"></span> <input type="checkbox" id="camera"></label>
+    <select id="cameraId" data-t-aria-label="cameraChoice" hidden></select>
+  </div>
+  <div class="row">
+    <label><span data-t="mic"></span> <input type="checkbox" id="mic"></label>
+    <select id="micId" data-t-aria-label="micChoice" hidden></select>
+  </div>
+  <button id="record" data-t="record"></button>
+  <p id="message" role="alert" hidden></p>
+  <a href="editor.html" target="_blank" data-t="lastRecording"></a>
+</main>
+<script type="module" src="popup.js"></script>
+</html>

@@ -1,0 +1,329 @@
+{
+  "lang": {
+    "message": "en"
+  },
+  "description": {
+    "message": "Record a tab and get an instant demo: automatic zooms on clicks, cartoon cursor, camera bubble. Everything stays on your computer."
+  },
+  "camera": {
+    "message": "Camera"
+  },
+  "mic": {
+    "message": "Microphone"
+  },
+  "cameraPreview": {
+    "message": "Camera preview"
+  },
+  "cameraChoice": {
+    "message": "Choose a camera"
+  },
+  "micChoice": {
+    "message": "Choose a microphone"
+  },
+  "record": {
+    "message": "Record this tab"
+  },
+  "starting": {
+    "message": "Starting…"
+  },
+  "lastRecording": {
+    "message": "Last recording"
+  },
+  "cameraSilent": {
+    "message": "The camera isn't responding. Check that no other app is using it."
+  },
+  "pageForbidden": {
+    "message": "Chrome doesn't allow recording this page. Try it on a website."
+  },
+  "stopRecording": {
+    "message": "Stop recording"
+  },
+  "recordingFailed": {
+    "message": "Recording failed: $1"
+  },
+  "alreadyRecording": {
+    "message": "A recording is already in progress."
+  },
+  "cameraTimeout": {
+    "message": "The camera did not respond. If your system asks for permission, allow it and try again."
+  },
+  "micTimeout": {
+    "message": "The microphone did not respond. If your system asks for permission, allow it and try again."
+  },
+  "cameraBlocked": {
+    "message": "Camera blocked. Allow access in Chrome and in your system settings."
+  },
+  "micBlocked": {
+    "message": "Microphone blocked. Allow access in Chrome and in your system settings."
+  },
+  "cameraBusy": {
+    "message": "Camera unavailable. Check that no other app is using it."
+  },
+  "micBusy": {
+    "message": "Microphone unavailable. Check that no other app is using it."
+  },
+  "noFrames": {
+    "message": "No image received from the tab."
+  },
+  "encoderStuck": {
+    "message": "The video encoder didn't start."
+  },
+  "noAudioEncoder": {
+    "message": "This browser can't encode audio."
+  },
+  "cameraFroze": {
+    "message": "The camera froze for $1 s."
+  },
+  "cameraStopped": {
+    "message": "The camera stopped during the recording."
+  },
+  "micStopped": {
+    "message": "The microphone stopped during the recording."
+  },
+  "unreadable": {
+    "message": "One of the recording files is unreadable."
+  },
+  "noVideoTrack": {
+    "message": "The recording contains no video."
+  },
+  "welcomeTitle": {
+    "message": "Welcome to Clicglove"
+  },
+  "welcomeReady": {
+    "message": "Clicglove is ready"
+  },
+  "welcomeHow": {
+    "message": "Open a website, click the Clicglove icon, then “Record this tab”. Click the icon again to stop recording."
+  },
+  "welcomeCamera": {
+    "message": "Your camera and voice"
+  },
+  "welcomeCameraText": {
+    "message": "Your camera appears in a bubble that you place after recording. You can turn it on or off before each video."
+  },
+  "allowDevices": {
+    "message": "Allow camera and microphone"
+  },
+  "welcomeSites": {
+    "message": "Do your demos move between websites?"
+  },
+  "welcomeSitesText": {
+    "message": "To keep the zooms and cursor after moving to another website, or inside a YouTube video embedded in a page, Clicglove needs to follow the mouse everywhere. Chrome will mention “read and change your data”: Clicglove only notes the mouse and the time of key presses, while recording, and nothing leaves your computer."
+  },
+  "followEverywhere": {
+    "message": "Follow the mouse on all websites"
+  },
+  "welcomeWithout": {
+    "message": "Without this access, everything works as long as you stay on the same website."
+  },
+  "accessGranted": {
+    "message": "Access granted."
+  },
+  "devicesAllowed": {
+    "message": "Camera and microphone allowed."
+  },
+  "cameraOnly": {
+    "message": "Camera allowed, microphone blocked."
+  },
+  "micOnly": {
+    "message": "Microphone allowed, camera blocked."
+  },
+  "devicesDenied": {
+    "message": "Access denied. Click the icon to the left of the address to restore it, and check your system settings."
+  },
+  "editorTitle": {
+    "message": "Clicglove: editor"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "redo": {
+    "message": "Redo"
+  },
+  "undoTip": {
+    "message": "Undo (⌘Z or Ctrl+Z)"
+  },
+  "redoTip": {
+    "message": "Redo (⇧⌘Z or Ctrl+Shift+Z)"
+  },
+  "createVideo": {
+    "message": "Create video"
+  },
+  "videoPreview": {
+    "message": "Video preview"
+  },
+  "removedPart": {
+    "message": "Removed part: it won't be in the video."
+  },
+  "zoomSelected": {
+    "message": "Selected zoom"
+  },
+  "magnification": {
+    "message": "Magnification"
+  },
+  "removeZoom": {
+    "message": "Delete this zoom"
+  },
+  "clipSelected": {
+    "message": "Selected clip"
+  },
+  "removeClip": {
+    "message": "Delete this clip"
+  },
+  "restoreClip": {
+    "message": "Restore this clip"
+  },
+  "seconds": {
+    "message": "$1 s"
+  },
+  "secondsRemoved": {
+    "message": "$1 s, deleted"
+  },
+  "look": {
+    "message": "Look"
+  },
+  "background": {
+    "message": "Background"
+  },
+  "gradient": {
+    "message": "Gradient"
+  },
+  "noMargin": {
+    "message": "No margin"
+  },
+  "round": {
+    "message": "Round"
+  },
+  "square": {
+    "message": "Square"
+  },
+  "rectangle": {
+    "message": "Rectangle"
+  },
+  "hidden": {
+    "message": "Hidden"
+  },
+  "position": {
+    "message": "Position"
+  },
+  "bottomRight": {
+    "message": "Bottom right"
+  },
+  "bottomLeft": {
+    "message": "Bottom left"
+  },
+  "topRight": {
+    "message": "Top right"
+  },
+  "topLeft": {
+    "message": "Top left"
+  },
+  "play": {
+    "message": "Play"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "playTip": {
+    "message": "Space"
+  },
+  "split": {
+    "message": "Split"
+  },
+  "splitTip": {
+    "message": "C key"
+  },
+  "addZoom": {
+    "message": "Add a zoom"
+  },
+  "addZoomTip": {
+    "message": "Z key"
+  },
+  "enlarge": {
+    "message": "Enlarge"
+  },
+  "saveMp4": {
+    "message": "Save MP4"
+  },
+  "replacedTitle": {
+    "message": "A newer recording replaced this one"
+  },
+  "replacedText": {
+    "message": "Clicglove only keeps the last one."
+  },
+  "openNew": {
+    "message": "Open the new one"
+  },
+  "editsNotSaved": {
+    "message": "Your edits couldn't be saved."
+  },
+  "splitTooClose": {
+    "message": "Too close to an edge or another cut."
+  },
+  "zoomNoRoom": {
+    "message": "No room here: there's already a zoom, or one is too close."
+  },
+  "keepOneClip": {
+    "message": "You need to keep at least one clip."
+  },
+  "creating": {
+    "message": "Creating your video"
+  },
+  "percent": {
+    "message": "$1%"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "videoReady": {
+    "message": "Video ready"
+  },
+  "videoDetails": {
+    "message": "$1, $2 MB, created in $3 s."
+  },
+  "creationFailed": {
+    "message": "Creation failed"
+  },
+  "trackingLost": {
+    "message": "Mouse tracking stopped when you moved to another website: there are no automatic zooms after that."
+  },
+  "accessNext": {
+    "message": "Access granted for your next recordings."
+  },
+  "noRecording": {
+    "message": "No recording yet. Open a tab, then click the Clicglove icon."
+  },
+  "editorFailed": {
+    "message": "The editor couldn't open: $1"
+  },
+  "noZooms": {
+    "message": "No zooms. Move the playhead and press Z."
+  },
+  "videoStart": {
+    "message": "Start of the video"
+  },
+  "videoEnd": {
+    "message": "End of the video"
+  },
+  "clip": {
+    "message": "Clip $1"
+  },
+  "removed": {
+    "message": "Deleted"
+  },
+  "clipLabel": {
+    "message": "Clip $1, from $2 to $3"
+  },
+  "clipLabelRemoved": {
+    "message": "Clip $1, from $2 to $3, deleted"
+  },
+  "zoomLabel": {
+    "message": "Zoom $1 times, from $2 to $3"
+  },
+  "welcomePrivacy": {
+    "message": "While you record, Clicglove notes where the mouse is and when a key is pressed, never which one. The video, your camera and these notes stay on this computer."
+  }
+}
