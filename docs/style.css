@@ -42,7 +42,7 @@ code{background:#17141218;border-radius:5px;padding:.1em .35em;overflow-wrap:any
 .under{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:12px;font-size:16px}
 .under button{font:700 16px Figtree,system-ui,sans-serif;color:inherit;background:none;border:2px solid;border-radius:99px;padding:8px 18px;min-height:44px}
 
-/* Site filmé : 900 × 600, réduit d'un bloc. */
+/* Recorded site: 900 × 600, scaled as one block. */
 .fit{width:900px;height:600px;transform-origin:0 0;transform:scale(var(--fit,1))}
 .lens{position:relative;width:900px;height:600px;transform-origin:0 0;transition:transform .75s cubic-bezier(.35,0,.2,1);display:grid;grid-template-columns:180px 1fr;background:#f5f7f2;color:#1d2b22;font:18px/1.35 Figtree,system-ui,sans-serif;user-select:none}
 .lens.follow{transition-duration:.18s;transition-timing-function:linear}
@@ -148,11 +148,11 @@ fieldset:disabled{opacity:.4}
 
 footer{color:var(--paper);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding-block:28px!important}
 
-/* Chaque bande passe par-dessus la précédente, avec ses coins arrondis. */
+/* Each band slides over the previous one, with rounded corners. */
 main>.band+.band{position:relative;margin-top:-40px;border-radius:40px 40px 0 0}
 main>.band:not(:last-child){border-bottom:40px solid transparent}
 
-/* Arrivée de la page */
+/* Page entrance */
 .hero .say>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
 .hero .say>:nth-child(2){animation-delay:.09s}
 .hero .say>:nth-child(3){animation-delay:.18s}
@@ -165,7 +165,7 @@ main>.band:not(:last-child){border-bottom:40px solid transparent}
 #film{transition:transform .35s cubic-bezier(.2,.8,.3,1)}
 .burst{position:fixed;z-index:9;pointer-events:none}
 
-/* Mouvements liés au défilement : le navigateur les joue sans passer par le script. */
+/* Scroll-driven motion: the browser plays it without going through the script. */
 @supports (animation-timeline:view()){
   .editor img{animation:flat linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
   .privacy{view-timeline:--promise}

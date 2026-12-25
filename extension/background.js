@@ -1,5 +1,5 @@
-// Le menu (popup.html) lance l'enregistrement ; un clic sur l'icône l'arrête et ouvre le résultat.
-// L'état vit dans le document hors écran : le service worker peut être arrêté à tout moment.
+// The menu (popup.html) starts recording; while it runs, recording.html offers pause and stop.
+// State lives in the offscreen document: the service worker can be shut down at any time.
 
 import { failure, readable, t } from './text.js';
 
@@ -10,19 +10,19 @@ async function hasOffscreen() {
   return found.length > 0;
 }
 
-function badge(text, title) {
-  chrome.action.setBadgeBackgroundColor({ color: '#e34536' });
+function badge(text, title, color = '#e34536') {
+  chrome.action.setBadgeBackgroundColor({ color });
   chrome.action.setBadgeText({ text });
   chrome.action.setTitle({ title });
 }
 
-// Origine USER : l'emporte sur tous les styles du site. L'attribut sert à watch.js pour lire le curseur d'origine.
+// USER origin: wins over every style on the site. The attribute lets watch.js read the original cursor.
 const hidden = (target) => ({
   target, origin: 'USER',
   css: '*:not([data-clicglove-peek]), *::before, *::after { cursor: none !important; }'
 });
 
-// Une page qui change déclenche plusieurs poses : l'une après l'autre, sinon le masquage s'empile et survit à l'arrêt.
+// A changing page triggers several injections: run them one by one, or the hiding styles pile up and outlive the recording.
 let turn = Promise.resolve();
 function inTurn(work) {
   const result = turn.then(work);
@@ -32,15 +32,15 @@ function inTurn(work) {
 
 const ask = async (tabId, func) => (await chrome.scripting.executeScript({ target: { tabId }, func, injectImmediately: true }))[0]?.result;
 
-/** Un contenu intégré bloqué ne doit retenir ni le départ ni l'arrêt. */
+/** A stuck embedded frame must not hold up the start or the stop. */
 const within = (work, ms, otherwise) => Promise.race([work.catch(() => otherwise), new Promise((resolve) => setTimeout(resolve, ms, otherwise))]);
 
 const probe = () => ({ tracked: Boolean(window.__clicgloveStop), masked: getComputedStyle(document.documentElement).cursor === 'none' });
-/** État de chaque contenu intégré auquel Chrome nous donne accès. */
+/** State of every embedded frame Chrome lets us reach. */
 const probeFrames = async (tabId) => (await within(chrome.scripting.executeScript({ target: { tabId, allFrames: true }, func: probe, injectImmediately: true }), 1000, []))
   .filter(({ frameId, result }) => frameId !== 0 && result);
 
-/** Le vrai curseur n'est masqué qu'une fois le nôtre en place : la page n'est jamais sans curseur. */
+/** The real cursor is hidden only once ours is in place: the page is never without a cursor. */
 async function equip(target, state, files) {
   if (!state.tracked) await chrome.scripting.executeScript({ target, files, injectImmediately: true });
   if (!state.masked) await chrome.scripting.insertCSS(hidden(target));
@@ -54,13 +54,13 @@ async function inject(tabId, last = null) {
     await chrome.scripting.executeScript({ target, func: (from) => { globalThis.__clicgloveFrom = from; }, args: [{ last, zoom }], injectImmediately: true });
   }
   await equip(target, page, ['cursor.js', 'watch.js', 'tracker.js']);
-  // Un par un : l'un d'eux peut disparaître entre-temps sans gêner les autres.
+  // One by one: a frame can vanish in the meantime without affecting the others.
   const frames = await probeFrames(tabId);
   await Promise.all(frames.map(({ frameId, result }) => within(equip({ tabId, frameIds: [frameId] }, result, ['watch.js', 'relay.js']), 1000)));
 }
 
 async function restore(tabId) {
-  // Tant qu'un document masque encore le curseur ; si le site le fait lui-même, on n'insiste pas.
+  // Repeat while a document still hides the cursor; if the site hides it itself, don't insist.
   for (let i = 0; i < 4; i += 1) {
     await chrome.scripting.removeCSS(hidden({ tabId })).catch(() => {});
     const [page, frames] = await Promise.all([ask(tabId, probe).catch(() => null), probeFrames(tabId)]);
@@ -77,7 +77,9 @@ async function send(type, data) {
   return answer;
 }
 
-/** Pendant l'enregistrement, un clic sur l'icône arrête ; le reste du temps, il ouvre le menu. */
+const filming = () => badge('REC', t('recordingNow'));
+
+/** Nothing is running anymore: the icon opens the start menu again. */
 function ready() {
   badge('', 'Clicglove');
   chrome.action.setPopup({ popup: 'popup.html' });
@@ -92,7 +94,7 @@ async function start({ tabId, camera, mic }) {
     });
   }
   if ((await send('state')).recording) throw failure('alreadyRecording');
-  // D'abord l'onglet : une page protégée doit être refusée avant d'allumer la caméra.
+  // The tab first: a protected page must be refused before the camera turns on.
   const view = await ask(tabId, () => ({ width: innerWidth, height: innerHeight, ratio: devicePixelRatio }));
   try {
     await send('prepare', { camera, mic, view });
@@ -104,12 +106,12 @@ async function start({ tabId, camera, mic }) {
     await send('abandon');
     throw error;
   }
-  await chrome.action.setPopup({ popup: '' });
-  badge('REC', t('stopRecording'));
+  await chrome.action.setPopup({ popup: 'recording.html' });
+  filming();
 }
 
 async function stop() {
-  // La vidéo s'arrête ici : le retour du vrai curseur n'y figure pas.
+  // The video ends here: the return of the real cursor is not in it.
   const { tabId } = await send('mark');
   await inTurn(() => restore(tabId));
   try {
@@ -120,22 +122,36 @@ async function stop() {
   await chrome.tabs.create({ url: 'editor.html' });
 }
 
+async function toggle() {
+  const { recording, paused } = await send('toggle');
+  if (!recording) return;
+  if (paused) badge('II', t('paused'), '#a8641c');
+  else filming();
+  chrome.runtime.sendMessage({ type: 'paused' }).catch(() => {});
+}
+
 let busy = false;
-chrome.action.onClicked.addListener(async () => {
-  if (busy) return;
+/** An order from the menu or the keyboard, one at a time. */
+async function obey(work) {
+  // While starting, the menu is only replaced once everything is in place.
+  if (busy || !(await chrome.action.getPopup({})).endsWith('recording.html')) return;
   busy = true;
   try {
-    if ((await hasOffscreen()) && (await send('state')).recording) await stop();
+    if ((await hasOffscreen()) && (await send('state')).recording) await work();
     else ready();
   } catch (error) {
     console.error(error);
     badge('!', t('recordingFailed', readable(error.message)));
+    throw error;
   } finally {
     busy = false;
   }
-});
+}
 
-// On remet le suivi en place dès que la nouvelle page arrive, puis une fois chargée.
+const orders = { toggle, stop };
+chrome.commands.onCommand.addListener((name) => obey({ pause: toggle, stop }[name]).catch(() => {}));
+
+// Put tracking back as soon as the new page arrives, then again once it has loaded.
 chrome.tabs.onUpdated.addListener(async (tabId, change) => {
   if (!change.status || !(await hasOffscreen())) return;
   const state = await send('state').catch(() => null);
@@ -151,7 +167,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, change) => {
   }
 });
 
-/** Un contenu intégré est arrivé ou a changé de page. */
+/** An embedded frame appeared or moved to another page. */
 function followFrames(tabId) {
   inTurn(async () => {
     const state = await send('state');
@@ -167,18 +183,19 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
     return;
   }
   if (message.to !== 'background') return;
-  // Souris vue dans un contenu intégré : la page la place et dessine le curseur.
+  // Mouse seen in an embedded frame: the page positions it and draws the cursor.
   if (message.type === 'relay') {
     chrome.tabs.sendMessage(sender.tab.id, { type: 'clicglove-frame', event: message.event }, { frameId: 0 }).catch(() => {});
     return;
   }
   if (message.type === 'frames') { followFrames(sender.tab.id); return; }
-  if (message.type !== 'record') return;
-  start(message).then(() => reply({ ok: true }), (error) => reply({ error: error.message }));
+  const work = message.type === 'record' ? start(message) : message.type in orders && obey(orders[message.type]);
+  if (!work) return;
+  work.then(() => reply({ ok: true }), (error) => reply({ error: error.message }));
   return true;
 });
 
-// L'accès à tous les sites se demande depuis un bouton : Chrome refuse la demande hors d'un vrai clic.
+// Access to all sites is requested from a button: Chrome refuses the request without a real click.
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   if (reason === 'install') chrome.tabs.create({ url: 'welcome.html' });
 });

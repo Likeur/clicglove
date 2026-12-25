@@ -45,7 +45,7 @@ for (const { name, id, permission, kind } of kinds) {
   }
   $(id).hidden = !$(name).checked;
   $(name).addEventListener('change', async () => {
-    // Le menu se fermerait devant la fenêtre d'autorisation de Chrome : elle s'ouvre depuis une page.
+    // The menu would close in front of Chrome's permission prompt: open it from a page instead.
     if (!allowed) { chrome.tabs.create({ url: 'welcome.html#camera' }); return; }
     change({ [name]: $(name).checked });
     $(id).hidden = !$(name).checked;
@@ -64,7 +64,7 @@ $('record').addEventListener('click', async () => {
   say('');
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const { camera, cameraId, mic, micId } = settings();
-  // Couper l'aperçu pendant l'enregistrement figerait la caméra : elle change de réglage. On la rend avant.
+  // Closing the preview while recording would freeze the camera, as its settings change. Release it first.
   release();
   const answer = await chrome.runtime.sendMessage({
     to: 'background', type: 'record', tabId: tab.id, camera: camera && { id: cameraId }, mic: mic && { id: micId }
@@ -75,4 +75,4 @@ $('record').addEventListener('click', async () => {
   $('record').textContent = t('record');
   say(/cannot be scripted|Cannot access|cannot be captured/i.test(answer.error) ? t('pageForbidden') : readable(answer.error));
 });
-document.body.dataset.ready = 'oui';
+document.body.dataset.ready = 'yes';

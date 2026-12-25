@@ -1,31 +1,35 @@
-// Une prise : une piste (onglet, caméra ou micro) écrite dans son propre fichier.
+// A take: one track (tab, camera or microphone) written to its own file.
 import { failure } from './text.js';
 import {
   AudioSample, AudioSampleSource, EncodedPacket, EncodedVideoPacketSource, Mp4OutputFormat, Output, StreamTarget, getFirstEncodableAudioCodec
 } from './vendor/mediabunny.min.mjs';
 import { open } from './store.js';
 
-// `performance` s'arrête pendant la veille, et chaque page a la sienne : `Date` les met d'accord avant chaque prise.
+// `performance` stops during sleep, and each page has its own: `Date` brings them into line before every take.
 let shift = 0;
 export const syncClock = () => { shift = Date.now() - performance.timeOrigin - performance.now(); };
 export const wallClock = () => performance.timeOrigin + performance.now() + shift;
 
-/** Secondes entre deux images clés : assez court pour que l'éditeur saute vite n'importe où. */
+/** Seconds between two key frames: short enough for the editor to jump anywhere quickly. */
 const KEY_EVERY = 2;
-/** Attente la plus longue pour chauffer un encodeur, en ms. */
+/** Longest wait for an encoder to warm up, in ms. */
 const WARM_UP = 6000;
 
 class Take {
   constructor() {
     this.first = null;
+    // Time already spent paused at the first data, then the end of the last data written (µs).
+    this.skipped = 0;
+    this.tail = -Infinity;
     this.delay = Infinity;
-    // Plus long silence entre deux données, en ms.
+    // Longest silence between two pieces of data, in ms.
     this.gap = 0;
     this.endsAt = Infinity;
     this.failure = null;
   }
 
-  async begin(track, file, addTrack) {
+  async begin(track, file, pauses, addTrack) {
+    this.pauses = pauses;
     this.track = track;
     this.output = new Output({ format: new Mp4OutputFormat({ fastStart: false }), target: new StreamTarget(await open(file), { chunked: true, chunkSize: 2 ** 22 }) });
     addTrack(this.output);
@@ -40,12 +44,13 @@ class Take {
       if (done) break;
       const wall = wallClock();
       if (wall > this.endsAt || this.failure) { value.close(); continue; }
-      // Les données arrivent avec un retard variable : le plus petit relie l'horloge de la piste à la nôtre.
-      this.first ??= value.timestamp;
+      // Data arrives with a varying delay: the smallest one links the track's clock to ours.
       this.delay = Math.min(this.delay, wall - (value.timestamp + (this.lag(value))) / 1000);
+      const taken = value.timestamp / 1000 + this.delay;
+      if (this.pauses.covers(taken)) { this.skip(value); continue; }
       try {
-        // Une image jetée faute de place compte comme un silence.
-        if ((await this.write(value, value.timestamp - this.first)) !== false) {
+        // A frame dropped for lack of room counts as silence.
+        if ((await this.write(value, this.place(value.timestamp, taken))) !== false) {
           if (this.previous) this.gap = Math.max(this.gap, wall - this.previous);
           this.previous = wall;
         }
@@ -56,11 +61,23 @@ class Take {
     }
   }
 
-  /** Une image arrive dès qu'elle est prise ; un bloc de son, une fois rempli. */
+  /** Position in the file, in µs: pauses leave no gap in it. */
+  place(timestamp, taken) {
+    if (this.first === null) { this.first = timestamp; this.skipped = this.pauses.before(taken); }
+    return timestamp - this.first - (this.pauses.before(taken) - this.skipped) * 1000;
+  }
+
+  /** Data taken during a pause. */
+  skip(value) { value.close(); }
+
+  /** The silence of a pause is not a failure. */
+  resume() { this.previous = null; }
+
+  /** A frame arrives as soon as it is taken; a block of sound, once it is full. */
   lag() { return 0; }
 
-  /** Heure du début du fichier, sur l'horloge commune. */
-  get startedAt() { return this.first === null ? null : this.first / 1000 + this.delay; }
+  /** Start time of the file, on the shared clock, pauses excluded. */
+  get startedAt() { return this.first === null ? null : this.first / 1000 + this.delay - this.skipped; }
 
   async end() {
     if (!this.track) { this.cancel(); return; }
@@ -77,13 +94,13 @@ class Take {
 }
 
 export class VideoTake extends Take {
-  /** Prêt à filmer : l'encodeur matériel met parfois deux secondes à sortir sa première image. */
+  /** Ready to record: a hardware encoder can take two seconds to output its first frame. */
   static async ready({ width, height, bitrate, fps }) {
     const take = new VideoTake();
     take.count = 0;
     take.fps = fps;
     take.writes = Promise.resolve();
-    // La description du flux n'accompagne que le tout premier paquet, celui de l'échauffement.
+    // The stream description only comes with the very first packet, the warm-up one.
     let description = null;
     take.encoder = new VideoEncoder({
       output: (chunk, meta) => {
@@ -104,22 +121,51 @@ export class VideoTake extends Take {
     return take;
   }
 
-  async start(track, file) {
+  async start(track, file, pauses) {
     this.source = new EncodedVideoPacketSource('avc');
-    await this.begin(track, file, (output) => output.addVideoTrack(this.source));
+    await this.begin(track, file, pauses, (output) => output.addVideoTrack(this.source));
+  }
+
+  /** Chrome only sends a frame when the tab changes: the last one of the pause will open the next part. */
+  skip(frame) {
+    if (!this.pauses.active) { this.reopen(frame); return; }
+    this.held?.close();
+    this.held = frame;
+  }
+
+  resume() {
+    super.resume();
+    if (this.held && !this.failure) this.reopen(this.held);
+    else this.held?.close();
+    this.held = null;
+  }
+
+  /** Writes a frame taken during a pause as if it were taken on resuming. */
+  reopen(frame) {
+    const at = this.pauses.list.at(-1).to;
+    try {
+      this.write(frame, this.place((at - this.delay) * 1000, at), true);
+    } catch (error) {
+      this.failure ??= error;
+    }
+    frame.close();
   }
 
   cancel() { if (this.encoder.state !== 'closed') this.encoder.close(); }
 
-  write(frame, time) {
+  write(frame, wanted, keyFrame = false) {
     if (this.encoder.encodeQueueSize >= 8) { this.dropped = (this.dropped ?? 0) + 1; return false; }
+    const time = Math.max(wanted, this.tail + 1000);
+    this.tail = time;
     const shifted = new VideoFrame(frame, { timestamp: time });
-    this.encoder.encode(shifted, { keyFrame: this.count % (this.fps * KEY_EVERY) === 0 });
+    this.encoder.encode(shifted, { keyFrame: keyFrame || this.count % (this.fps * KEY_EVERY) === 0 });
     shifted.close();
     this.count += 1;
   }
 
   async flush() {
+    this.held?.close();
+    this.held = null;
     if (this.encoder.state === 'configured') await this.encoder.flush();
     await this.writes;
     this.cancel();
@@ -127,12 +173,12 @@ export class VideoTake extends Take {
 }
 
 export class AudioTake extends Take {
-  static async start(track, file) {
+  static async start(track, file, pauses) {
     const codec = await getFirstEncodableAudioCodec(['aac', 'opus']);
     if (!codec) throw failure('noAudioEncoder');
     const take = new AudioTake();
     take.source = new AudioSampleSource({ codec, bitrate: 128_000 });
-    await take.begin(track, file, (output) => output.addAudioTrack(take.source));
+    await take.begin(track, file, pauses, (output) => output.addAudioTrack(take.source));
     return take;
   }
 

@@ -1,4 +1,4 @@
-// Dans un contenu intégré : transmet la souris à la page, qui seule dessine le curseur.
+// Inside an embedded frame: passes the mouse on to the page, which alone draws the cursor.
 (() => {
   window.__clicgloveStop?.();
   const send = (message) => chrome.runtime.sendMessage({ to: 'background', ...message }).catch(() => {});

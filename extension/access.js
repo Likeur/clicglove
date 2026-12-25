@@ -1,6 +1,6 @@
 const everywhere = { origins: ['<all_urls>'] };
 
-/** Montre le bouton tant que l'accès n'est pas accordé. La demande doit suivre le clic sans attente. */
+/** Shows the button until access is granted. The request must follow the click right away. */
 export async function offerAllSites(button, onGranted) {
   button.hidden = await chrome.permissions.contains(everywhere);
   button.addEventListener('click', async () => {

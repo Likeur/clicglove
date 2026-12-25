@@ -38,6 +38,21 @@
   "stopRecording": {
     "message": "Stop recording"
   },
+  "recordingNow": {
+    "message": "Recording"
+  },
+  "paused": {
+    "message": "Paused"
+  },
+  "pauseRecording": {
+    "message": "Pause"
+  },
+  "resumeRecording": {
+    "message": "Resume"
+  },
+  "togglePause": {
+    "message": "Pause or resume recording"
+  },
   "recordingFailed": {
     "message": "Recording failed: $1"
   },
@@ -93,7 +108,7 @@
     "message": "Clicglove is ready"
   },
   "welcomeHow": {
-    "message": "Open a website, click the Clicglove icon, then “Record this tab”. Click the icon again to stop recording."
+    "message": "Open a website, click the Clicglove icon, then “Record this tab”. Click the icon again to pause or stop."
   },
   "welcomeCamera": {
     "message": "Your camera and voice"

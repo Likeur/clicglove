@@ -1,4 +1,4 @@
-// Montage : ce qu'on garde et où l'on zoome. Fonctions pures, temps en secondes dans l'enregistrement d'origine.
+// Edits: what is kept and where it zooms. Pure functions, times in seconds within the original recording.
 import { zoomRanges } from './scene.js';
 
 export const MIN_CLIP = 0.1;
@@ -11,18 +11,25 @@ export function initial(project) {
   return {
     trimStart: 0,
     trimEnd: project.duration,
-    clips: [{ start: 0, removed: false }],
+    clips: clipStarts(project).map((start) => ({ start, removed: false })),
     zooms: zoomRanges(project.pointer, project.duration).map((range, index) => ({ id: `z${index}`, ...range, level: 1.8 })),
     scenes: [firstScene(project)],
     look: { margin: 0.06, backdrop: 'ember' }
   };
 }
 
+/** One clip per resume, to easily remove what surrounds a pause. */
+function clipStarts({ pauses = [], duration }) {
+  const starts = [0];
+  for (const time of pauses) if (time - starts.at(-1) >= MIN_CLIP && duration - time >= MIN_CLIP) starts.push(time);
+  return starts;
+}
+
 function firstScene(project, values) {
   return { id: 's0', start: 0, layout: project.camera ? 'bubble' : 'screen', shape: 'circle', corner: 'bottom-right', ...values };
 }
 
-/** Montage enregistré avant l'arrivée des scènes : forme et place de la caméra valaient pour toute la vidéo. */
+/** Edits saved before scenes existed: camera shape and position applied to the whole video. */
 export function upgrade(edits, project) {
   if (edits.scenes) return edits;
   const { margin, shape, corner } = edits.look;
@@ -33,7 +40,7 @@ export function upgrade(edits, project) {
 export const clipEnd = (edits, index, duration) => edits.clips[index + 1]?.start ?? duration;
 export const clipAt = (edits, time) => edits.clips.findLastIndex((clip) => clip.start <= time);
 
-/** Morceaux gardés, dans l'ordre, avec leur place dans la vidéo finale (`at`). */
+/** Kept ranges, in order, with their position in the final video (`at`). */
 export function keptRanges(edits, duration) {
   const ranges = [];
   let at = 0;
@@ -50,7 +57,7 @@ export function keptRanges(edits, duration) {
   return ranges;
 }
 
-/** Temps dans le fichier de la caméra. Partie un peu après l'écran, sa première image couvre le début. */
+/** Time within the camera file. It starts slightly after the screen, so its first frame covers the beginning. */
 export function cameraTime(project, time) {
   const local = time - project.camera.start;
   return local < 0 && local > -0.5 ? 0 : local;
@@ -58,7 +65,7 @@ export function cameraTime(project, time) {
 
 export const finalDuration = (ranges) => ranges.reduce((sum, range) => sum + range.end - range.start, 0);
 
-/** Temps de la vidéo finale, ou `null` dans un passage supprimé. */
+/** Time in the final video, or `null` inside a deleted part. */
 export function toFinal(ranges, time) {
   const range = ranges.find((r) => time >= r.start - 1e-6 && time < r.end);
   return range ? range.at + time - range.start : null;
@@ -69,14 +76,14 @@ export function toSource(ranges, time) {
   return range.start + time - range.at;
 }
 
-/** Coupe en deux le plan sous `time`. Rend le même montage si la coupe tombe trop près d'un bord. */
+/** Splits the clip under `time`. Returns the same edits if the cut is too close to an edge. */
 export function split(edits, time, duration) {
   const index = clipAt(edits, time);
   if (index < 0 || time - edits.clips[index].start < MIN_CLIP || clipEnd(edits, index, duration) - time < MIN_CLIP) return edits;
   return { ...edits, clips: edits.clips.toSpliced(index + 1, 0, { start: time, removed: edits.clips[index].removed }) };
 }
 
-/** Supprime ou rétablit un plan. Il en reste toujours au moins un. */
+/** Deletes or restores a clip. At least one always remains. */
 export function toggleClip(edits, index, duration) {
   const clips = edits.clips.map((clip, i) => (i === index ? { ...clip, removed: !clip.removed } : clip));
   const next = { ...edits, clips };
@@ -90,7 +97,7 @@ export function trim(edits, side, time, duration) {
   return keptRanges(next, duration).length ? next : edits;
 }
 
-/** Place libre autour d'un zoom, entre ses voisins. */
+/** Free room around a zoom, between its neighbors. */
 function room(edits, id, duration) {
   const index = edits.zooms.findIndex((zoom) => zoom.id === id);
   return { zoom: edits.zooms[index], low: edits.zooms[index - 1]?.end ?? 0, high: edits.zooms[index + 1]?.start ?? duration };
@@ -114,7 +121,7 @@ export function resizeZoom(edits, id, side, time, duration) {
     : { end: clamp(time, zoom.start + MIN_ZOOM, high) });
 }
 
-/** Ajoute un zoom de deux secondes, raccourci s'il touche le suivant. Rend `null` s'il n'y a pas la place. */
+/** Adds a two-second zoom, shortened if it touches the next one. Returns `null` if there is no room. */
 export function addZoom(edits, time, duration, id = crypto.randomUUID()) {
   if (edits.zooms.some((zoom) => time >= zoom.start && time < zoom.end)) return null;
   const next = edits.zooms.find((zoom) => zoom.start > time)?.start ?? duration;
@@ -132,7 +139,7 @@ export function changeScene(edits, id, values) {
   return { ...edits, scenes: edits.scenes.map((scene) => (scene.id === id ? { ...scene, ...values } : scene)) };
 }
 
-/** Ouvre une scène à `time`, réglée comme celle qu'elle partage en deux. Rend `null` trop près d'une autre. */
+/** Starts a scene at `time`, set up like the one it splits. Returns `null` too close to another one. */
 export function addScene(edits, time, duration, id = crypto.randomUUID()) {
   const scene = sceneAt(edits, time);
   const index = edits.scenes.indexOf(scene);
@@ -140,14 +147,14 @@ export function addScene(edits, time, duration, id = crypto.randomUUID()) {
   return { ...edits, scenes: edits.scenes.toSpliced(index + 1, 0, { ...scene, id, start: time }) };
 }
 
-/** Déplace le début d'une scène entre ses voisines. La première part toujours de zéro. */
+/** Moves the start of a scene between its neighbors. The first one always starts at zero. */
 export function moveScene(edits, id, time, duration) {
   const index = edits.scenes.findIndex((scene) => scene.id === id);
   if (index < 1) return edits;
   return changeScene(edits, id, { start: clamp(time, edits.scenes[index - 1].start + MIN_SCENE, sceneEnd(edits, index, duration) - MIN_SCENE) });
 }
 
-/** La scène d'avant prend la place, ou celle d'après pour la première. Il en reste toujours une. */
+/** The previous scene takes over, or the next one if it was the first. One always remains. */
 export function removeScene(edits, id) {
   if (edits.scenes.length < 2) return edits;
   const [first, ...rest] = edits.scenes.filter((scene) => scene.id !== id);

@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<title>Clicglove</title>
+<style>
+  body { margin: 0; width: 260px; background: #171412; color: #f5f0e6; font: 14px/1.5 system-ui; }
+  main { display: grid; gap: 10px; padding: 16px; }
+  #state { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-weight: 600; }
+  #state::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #e34536; }
+  body.paused #state::before { border-radius: 2px; background: #e8ab66; }
+  #time { margin-left: auto; font-variant-numeric: tabular-nums; }
+  button { display: flex; justify-content: center; align-items: center; gap: 10px; font: inherit; font-weight: 600; background: #36302b; color: #f5f0e6; border: 0; border-radius: 8px; padding: 10px; cursor: pointer; }
+  button:hover { background: #45392f; }
+  #stop { background: #e34536; color: #fff; }
+  #stop:hover { background: #cf3a2c; }
+  button:disabled { opacity: .5; cursor: default; }
+  kbd { font: 12px system-ui; opacity: .75; }
+  kbd:empty { display: none; }
+  #message { margin: 0; color: #e8ab66; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid #e8ab66; outline-offset: 2px; }
+</style>
+<main>
+  <p id="state"><span id="label" role="status"></span><span id="time"></span></p>
+  <button id="pause"><span></span><kbd></kbd></button>
+  <button id="stop"><span data-t="stopRecording"></span><kbd></kbd></button>
+  <p id="message" role="alert" hidden></p>
+</main>
+<script type="module" src="recording.js"></script>
+</html>

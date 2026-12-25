@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Clicglove",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "__MSG_description__",
   "default_locale": "en",
   "minimum_chrome_version": "116",
@@ -30,6 +30,20 @@
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png"
+    }
+  },
+  "commands": {
+    "pause": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "__MSG_togglePause__"
+    },
+    "stop": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "__MSG_stopRecording__"
     }
   }
 }

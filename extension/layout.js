@@ -1,15 +1,15 @@
-// Place de l'écran et de la caméra dans l'image, scène par scène. Transposé de ScenePlan.swift :
-// une transition n'est pas une coupe, tout glisse d'une disposition à l'autre.
+// Where the screen and the camera go in the picture, scene by scene. Ported from ScenePlan.swift:
+// a transition is not a cut, everything glides from one layout to the next.
 import { sceneAt } from './montage.js';
 
 export const LAYOUTS = ['bubble', 'side', 'sideLeft', 'column', 'camera', 'screen'];
 export const SHAPES = { circle: { aspect: 1, corner: 0.5 }, square: { aspect: 1, corner: 0.18 }, rectangle: { aspect: 1.55, corner: 0.14 } };
 const BUBBLE = 0.26;
 const GAP = 0.045;
-// Environ 0,6 s d'une disposition à l'autre.
+// About 0.6 s from one layout to the next.
 const SPEED = 14;
 
-/** Tout est en hauteurs d'image. `aspect` : largeur / hauteur. */
+/** Everything is in image heights. `aspect`: width / height. */
 export function arrange({ layout, shape, corner }, margin, aspect) {
   const card = { x: aspect * margin, y: margin, w: aspect * (1 - margin * 2), h: 1 - margin * 2, corner: margin ? 0.018 : 0 };
   const form = SHAPES[shape];
@@ -38,7 +38,7 @@ export function arrange({ layout, shape, corner }, margin, aspect) {
   }
   if (layout === 'camera') return { screen: card, camera: { x: 0, y: 0, w: aspect, h: 1, corner: 0, border: 0, shadow: 0, alpha: 1 } };
   if (layout === 'screen') {
-    // La bulle s'efface en rétrécissant sur place.
+    // The bubble fades out by shrinking in place.
     return { screen: card, camera: { ...bubble, x: bubble.x + w * 0.15, y: bubble.y + h * 0.15, w: w * 0.7, h: h * 0.7, corner: bubble.corner * 0.7, shadow: 0, alpha: 0 } };
   }
   return { screen: card, camera: bubble };
@@ -50,13 +50,13 @@ const FIELDS = [
 ];
 const flat = (place) => FIELDS.map(([part, name]) => place[part][name]);
 
-/** Disposition de chaque image de la vidéo finale. `times` : heures d'origine, dans l'ordre. */
+/** Layout of every frame of the final video. `times`: original times, in order. */
 export function layoutPath(edits, aspect, times, fps) {
   const goals = new Map(edits.scenes.map((scene) => [scene, flat(arrange(scene, edits.look.margin, aspect))]));
   const size = FIELDS.length;
   const values = new Float32Array(times.length * size);
   const first = goals.get(sceneAt(edits, times[0]));
-  // Deux ressorts à la suite : le départ est aussi doux que l'arrivée.
+  // Two springs in a row: the start is as soft as the landing.
   const springs = [0, 1].map(() => ({ value: [...first], velocity: first.map(() => 0) }));
   const decay = Math.exp(-SPEED / fps);
   let still = first;
@@ -76,7 +76,7 @@ export function layoutPath(edits, aspect, times, fps) {
         target = value;
       }
       still = null;
-      // Arrivée : on fige, pour que le décor puisse resservir d'une image à l'autre.
+      // Landed: freeze, so the backdrop can be reused from one frame to the next.
       if (gap < 1e-4) {
         still = goal;
         for (const spring of springs) { spring.value = [...goal]; spring.velocity.fill(0); }

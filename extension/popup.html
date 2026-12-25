@@ -10,7 +10,7 @@
   .row label { display: flex; justify-content: space-between; align-items: center; font-weight: 600; cursor: pointer; }
   input[type=checkbox] { width: 18px; height: 18px; accent-color: #e34536; }
   select { font: inherit; width: 100%; color: #f5f0e6; background: #292521; border: 1px solid #ffffff24; border-radius: 8px; padding: 6px 8px; cursor: pointer; }
-  /* Menu dessiné comme le reste. Avant Chrome 135, celui du système s'ouvre à la place. */
+  /* Menu styled like the rest. Before Chrome 135, the system one opens instead. */
   @supports (appearance: base-select) {
     select, ::picker(select) { appearance: base-select; }
     select { position: relative; padding: 7px 32px 7px 10px; align-items: center; min-width: 0; overflow: hidden; white-space: nowrap; }

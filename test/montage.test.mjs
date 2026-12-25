@@ -9,14 +9,14 @@ const project = { duration: 20, pointer: [{ type: 'move', time: 0, x: 0.8, y: 0.
 const start = m.initial(project);
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} ≠ ${b}`);
 
-test('un zoom par clic, sans coupe au départ', () => {
+test('one zoom per click, no cut at first', () => {
   assert.equal(start.zooms.length, 2);
   near(start.zooms[0].start, 2.65);
   near(start.zooms[0].end, 5.5);
   near(m.finalDuration(m.keptRanges(start, 20)), 20);
 });
 
-test('couper, supprimer, rétablir', () => {
+test('cut, delete, restore', () => {
   let e = m.split(m.split(start, 5, 20), 8, 20);
   assert.equal(e.clips.length, 3);
   e = m.toggleClip(e, 1, 20);
@@ -29,24 +29,24 @@ test('couper, supprimer, rétablir', () => {
   near(m.finalDuration(m.keptRanges(m.toggleClip(e, 1, 20), 20)), 20);
 });
 
-test('une coupe trop près d\'un bord ne fait rien', () => {
+test('a cut too close to an edge does nothing', () => {
   assert.equal(m.split(start, 0.05, 20), start);
   assert.equal(m.split(start, 19.95, 20), start);
 });
 
-test('on ne peut pas tout supprimer', () => {
+test('not everything can be deleted', () => {
   assert.equal(m.toggleClip(start, 0, 20), start);
   const e = m.toggleClip(m.split(start, 10, 20), 0, 20);
   assert.equal(m.trim(e, 'end', 5, 20), e);
 });
 
-test('début et fin rognés', () => {
+test('start and end trimmed', () => {
   const e = m.trim(m.trim(start, 'start', 2, 20), 'end', 15, 20);
   assert.deepEqual(m.keptRanges(e, 20), [{ start: 2, end: 15, at: 0 }]);
   near(m.trim(e, 'start', 30, 20).trimStart, 14.9);
 });
 
-test('les zooms ne se chevauchent jamais', () => {
+test('zooms never overlap', () => {
   const [a, b] = start.zooms;
   near(m.moveZoom(start, a.id, 50, 20).zooms[0].end, b.start);
   near(m.moveZoom(start, a.id, -5, 20).zooms[0].start, 0);
@@ -58,19 +58,19 @@ test('les zooms ne se chevauchent jamais', () => {
   assert.equal(m.removeZoom(start, a.id).zooms.length, 1);
 });
 
-test('la caméra suit les zooms et reste continue à travers une coupe', () => {
+test('the camera follows the zooms and stays continuous across a cut', () => {
   const times = [];
   for (let t = 0; t < 4; t += 1 / 60) times.push(t);
   for (let t = 11; t < 14; t += 1 / 60) times.push(t);
   const path = cameraPath(project.pointer, m.changeZoom(start, start.zooms[0].id, { level: 2.4 }).zooms, times, 60);
   near(path(0).zoom, 1);
   assert.ok(path(239).zoom > 2.2);
-  for (let i = 1; i < times.length; i += 1) assert.ok(Math.abs(path(i).zoom - path(i - 1).zoom) < 0.1, `saut à ${i}`);
+  for (let i = 1; i < times.length; i += 1) assert.ok(Math.abs(path(i).zoom - path(i - 1).zoom) < 0.1, `jump at ${i}`);
   const without = cameraPath(project.pointer, [], times, 60);
   for (let i = 0; i < times.length; i += 1) near(without(i).zoom, 1);
 });
 
-test('un zoom ajouté à la main marche même sans souris', () => {
+test('a zoom added by hand works even without a mouse', () => {
   const times = Array.from({ length: 300 }, (_, i) => i / 60);
   const zooms = [{ id: 'a', start: 1, end: 4, level: 2 }];
   const at = { type: 'move', time: -9, x: 0.9, y: 0.9 };
@@ -83,7 +83,7 @@ test('un zoom ajouté à la main marche même sans souris', () => {
 
 const filmed = m.initial({ ...project, camera: { start: 0 } });
 
-test('scènes : ajouter, déplacer, supprimer', () => {
+test('scenes: add, move, remove', () => {
   assert.equal(start.scenes[0].layout, 'screen');
   assert.equal(filmed.scenes[0].layout, 'bubble');
   assert.equal(m.addScene(filmed, 0.1, 20), null);
@@ -99,7 +99,7 @@ test('scènes : ajouter, déplacer, supprimer', () => {
   assert.equal(m.removeScene(m.removeScene(e, 'b'), 'a').scenes.length, 1);
 });
 
-test('un ancien montage garde son allure', () => {
+test('old edits keep their look', () => {
   const { scenes, ...old } = filmed;
   const camera = { camera: { start: 0 } };
   const next = m.upgrade({ ...old, look: { margin: 0, shape: 'square', corner: 'top-left' } }, camera);
@@ -108,7 +108,7 @@ test('un ancien montage garde son allure', () => {
   assert.equal(m.upgrade(filmed, camera), filmed);
 });
 
-test('chaque disposition tient dans l\'image, sans se chevaucher ni déformer l\'écran', () => {
+test('every layout fits in the picture, without overlapping or distorting the screen', () => {
   for (const aspect of [0.6, 1, 1.6, 2.2]) for (const layout of LAYOUTS) for (const shape of Object.keys(SHAPES)) for (const margin of [0, 0.1]) {
     const { screen, camera } = arrange({ layout, shape, corner: 'bottom-right' }, margin, aspect);
     for (const b of [screen, camera]) assert.ok(b.x >= -1e-9 && b.y >= -1e-9 && b.x + b.w <= aspect + 1e-9 && b.y + b.h <= 1 + 1e-9, `${layout} ${aspect}`);
@@ -117,7 +117,7 @@ test('chaque disposition tient dans l\'image, sans se chevaucher ni déformer l\
   }
 });
 
-test('les dispositions glissent sans saut, puis se posent', () => {
+test('layouts glide without a jump, then settle', () => {
   const e = m.changeScene(m.addScene(filmed, 5, 20, 'a'), 'a', { layout: 'camera' });
   const times = Array.from({ length: 600 }, (_, i) => (i + 0.5) / 60);
   const place = layoutPath(e, 1.6, times, 60);
@@ -125,6 +125,6 @@ test('les dispositions glissent sans saut, puis se posent', () => {
   near(place(420).camera.w, Math.fround(1.6));
   for (let i = 1; i < 600; i += 1) {
     const step = place(i).camera.w - place(i - 1).camera.w;
-    assert.ok(step >= -1e-6 && step < 0.12, `saut à ${i} : ${step}`);
+    assert.ok(step >= -1e-6 && step < 0.12, `jump at ${i}: ${step}`);
   }
 });

@@ -1,4 +1,4 @@
-// Aperçu en direct du montage. Même dessin que l'export ; les images viennent des lecteurs vidéo de Chrome.
+// Live preview of the edits. Same drawing as the export; the frames come from Chrome's video players.
 import { failure } from './text.js';
 import { cameraTime, finalDuration, keptRanges, sceneAt, toFinal, toSource } from './montage.js';
 import { arrange, layoutPath } from './layout.js';
@@ -25,7 +25,7 @@ function player(kind, file) {
 }
 
 export class Preview {
-  /** `files` : { screen, camera, voice }, les deux derniers facultatifs. `onTime` est appelé à chaque image. */
+  /** `files`: { screen, camera, voice }, the last two optional. `onTime` is called on every frame. */
   static async open(canvas, project, files, onTime) {
     const preview = new Preview();
     const [screen, camera, voice] = await Promise.all([
@@ -36,7 +36,7 @@ export class Preview {
     Object.assign(preview, { canvas, project, onTime, screen, camera, voice, time: 0, playing: false });
     Object.assign(canvas, canvasSize(project, 1600));
     preview.painter = new Painter(canvas.getContext('2d', { alpha: false }));
-    // Une image cherchée à l'arrêt arrive plus tard : on redessine à ce moment-là.
+    // A frame sought while paused arrives later: redraw at that moment.
     for (const video of [screen, camera]) video?.addEventListener('seeked', () => { preview.refresh(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) preview.pause(); });
     return preview;
@@ -57,7 +57,7 @@ export class Preview {
 
   get aspect() { return this.canvas.width / this.canvas.height; }
   get length() { return finalDuration(this.ranges); }
-  /** Place dans la vidéo finale, ou `null` dans un passage supprimé. */
+  /** Position in the final video, or `null` inside a deleted part. */
   get finalTime() { return toFinal(this.ranges, this.time); }
 
   seek(time) {
@@ -73,14 +73,14 @@ export class Preview {
     this.draw();
   }
 
-  /** Montre la disposition une fois en place, pour voir ce qu'on choisit même au tout début d'une scène. */
+  /** Shows the layout once settled, so a choice is visible even at the very start of a scene. */
   settle() {
     if (this.playing) return;
     this.settled = true;
     this.draw();
   }
 
-  /** Aligne les lecteurs sur le temps du montage. Ne corrige en route que les vrais écarts. */
+  /** Aligns the players with the edited time. While playing, only corrects real gaps. */
   follow(playing) {
     const { mic } = this.project;
     this.align(this.screen, clamp(this.time, 0, this.screen.duration - 0.001), playing);
@@ -127,16 +127,16 @@ export class Preview {
       this.time = next.start;
     }
     this.follow(true);
-    // Pendant un saut, l'ancienne image reste affichée plutôt qu'une image d'un passage supprimé.
+    // During a seek, the old frame stays on screen rather than a frame from a deleted part.
     if (!this.screen.seeking) this.draw();
     this.onTime(this.time);
     this.request = requestAnimationFrame((next) => this.tick(next));
   }
 
   draw() {
-    // Pendant un saut, l'image d'avant reste affichée : `seeked` redessinera, au lieu d'un éclair noir.
+    // During a seek, the previous frame stays: `seeked` will redraw, instead of a black flash.
     if ([this.screen, this.camera].some((video) => video?.seeking && video.readyState < 2)) return;
-    // Juste à la fin du montage, on garde le cadrage de la dernière image.
+    // Right at the end of the edit, keep the framing of the last frame.
     const end = this.ranges.at(-1).end;
     const final = Math.abs(this.time - end) < 1e-6 ? this.length : this.finalTime;
     const index = Math.floor(final * FPS + 1e-6);
@@ -147,7 +147,7 @@ export class Preview {
     this.painter.paint({ screen: drawable(this.screen), face, view, place, backdrop: this.edits.look.backdrop });
   }
 
-  /** Heure d'origine de l'image finale la plus proche, décalée de `count` images. */
+  /** Original time of the nearest final frame, shifted by `count` frames. */
   step(count) {
     const from = this.finalTime ?? 0;
     this.seek(toSource(this.ranges, clamp(from + count / FPS, 0, Math.max(0, this.length - 0.5 / FPS))));

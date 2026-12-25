@@ -1,5 +1,5 @@
-// Curseurs cartoon, transposés de CartoonCursor.swift (zone de dessin 240 × 290).
-// Injecté dans la page filmée avant tracker.js.
+// Cartoon cursors, ported from CartoonCursor.swift (240 × 290 drawing area).
+// Injected into the recorded page before tracker.js.
 globalThis.ClicgloveCursor ??= (() => {
   const INK = '#120f14';
   const SHADE = '#d4d9e8';
@@ -11,9 +11,9 @@ globalThis.ClicgloveCursor ??= (() => {
     text: CENTER, textVertical: CENTER, crosshair: CENTER, move: CENTER,
     resizeHorizontal: CENTER, resizeVertical: CENTER, resizeFalling: CENTER, resizeRising: CENTER
   };
-  /** Point qui montre, dans la zone de dessin : la pointe de la flèche, sauf exception. */
+  /** The point that does the pointing, in the drawing area: the tip of the arrow, with exceptions. */
   const tip = (kind) => TIPS[kind] ?? [34, 20];
-  // Remplissage, puis sa partie à l'ombre.
+  // Fill, then its shaded part.
   const WHITE = ['#fff', SHADE];
   const RED = ['#e63833', '#bd2e2a'];
   const GREEN = ['#3db85c', '#32974b'];
@@ -46,7 +46,7 @@ globalThis.ClicgloveCursor ??= (() => {
     return [surface, context];
   }
 
-  /** Contour noir, blanc, puis ombre en bas à droite, d'un seul tenant pour toutes les pièces. */
+  /** Black outline, white, then a shadow at the bottom right, as one piece for all the parts. */
   function ink(target, parts, shadow, { transform = () => {}, fill = WHITE } = {}) {
     const paint = (context, color, grow, shift = 0) => {
       context.fillStyle = context.strokeStyle = color;
@@ -86,7 +86,7 @@ globalThis.ClicgloveCursor ??= (() => {
     }
   }
 
-  /** Flèche double, tournée de `angle`. */
+  /** Double arrow, rotated by `angle`. */
   function arrows(context, angles, { head = 34, length = 38, reach = 78 } = {}) {
     const neck = reach - length;
     const shaft = Math.min(11, head * 0.3);
@@ -108,7 +108,7 @@ globalThis.ClicgloveCursor ??= (() => {
     strokes(context, 13, INK, [[68, 92], [116, 92]], ...(plus ? [[[92, 68], [92, 116]]] : []));
   }
 
-  /** Flèche avec une pastille de couleur à son pied ; `sign` y dessine, origine au centre. */
+  /** Arrow with a colored badge at its foot; `sign` draws in it, with the origin at the center. */
   const badge = (fill, sign) => (context) => {
     drawings.arrow(context);
     ink(context, [disc(158, 210, 42)], 8, { fill });
@@ -190,7 +190,7 @@ globalThis.ClicgloveCursor ??= (() => {
     busy: badge(WHITE, (context) => strokes(context, 9, INK, [[0, -19], [0, 0], [13, 9]]))
   };
 
-  // Dessinées à la première demande : une page n'utilise que quelques formes.
+  // Drawn on first use: a page only needs a few shapes.
   const ready = {};
   function art(kind) {
     if (!ready[kind]) {
@@ -205,7 +205,7 @@ globalThis.ClicgloveCursor ??= (() => {
   for (const [color, width] of [['#fff', 15], [INK, 8]]) {
     sparkContext.strokeStyle = color;
     sparkContext.lineWidth = width;
-    // Au-dessus du doigt.
+    // Above the finger.
     for (const angle of [0.45, 1.25, 2.05, 2.85]) {
       sparkContext.beginPath();
       sparkContext.moveTo(60 + Math.cos(angle) * 34, 60 - Math.sin(angle) * 34);

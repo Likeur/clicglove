@@ -1,4 +1,4 @@
-// Panneau de réglages : chaque choix est visible et dessiné, sans menu à ouvrir.
+// Settings panel: every choice is visible and drawn, with no menu to open.
 import { BACKDROPS, backdropStyle } from './backdrop.js';
 import { arrange, LAYOUTS, SHAPES } from './layout.js';
 import { t } from './text.js';
@@ -11,7 +11,7 @@ const MARGINS = [[0, 'marginNone'], [0.035, 'marginSmall'], [0.06, 'marginMedium
 const svg = (aspect, content) => `<svg viewBox="0 0 ${aspect} 1" aria-hidden="true">${content}</svg>`;
 const rect = ({ x, y, w, h, corner = 0 }, name) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${corner}" class="${name}"/>`;
 
-/** Caméra d'une vignette : une silhouette, pour la reconnaître d'un coup d'œil. */
+/** Camera in a thumbnail: a silhouette, recognizable at a glance. */
 function person(camera) {
   const size = Math.min(camera.w, camera.h);
   const [x, foot] = [camera.x + camera.w / 2, camera.y + camera.h];
@@ -20,7 +20,7 @@ function person(camera) {
     + `<path d="M${x - size * 0.3} ${foot - size * 0.04}a${size * 0.3} ${size * 0.32} 0 0 1 ${size * 0.6} 0z" class="person"/>`;
 }
 
-/** `pick(name, value)` est appelé à chaque choix. */
+/** `pick(name, value)` is called on every choice. */
 export class Panel {
   constructor(root, aspect, pick) {
     this.root = root;
@@ -61,10 +61,10 @@ export class Panel {
     for (const [name, value] of Object.entries({ layout: scene.layout, shape: scene.shape, corner: scene.corner, ...look })) {
       for (const input of this.root.querySelectorAll(`[name=${name}]`)) input.checked = input.value === String(value);
     }
-    // Forme et place ne concernent que la bulle.
+    // Shape and position only apply to the bubble.
     this.root.querySelector('#bubble').disabled = scene.layout !== 'bubble';
     this.root.querySelector('#corner').dataset.shape = scene.shape;
-    // Vignettes tracées avec les mesures du vrai rendu.
+    // Thumbnails drawn with the measurements of the real rendering.
     for (const face of this.faces('layout')) {
       const place = arrange({ ...scene, layout: face.dataset.value }, look.margin, this.aspect);
       const screen = rect(place.screen, 'screen');

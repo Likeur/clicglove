@@ -1,4 +1,4 @@
-// Chromium de Playwright, ou CHROME=/chemin/vers/chrome.
+// Playwright's Chromium, or CHROME=/path/to/chrome.
 import { homedir } from 'node:os';
 import puppeteer from 'puppeteer-core';
 

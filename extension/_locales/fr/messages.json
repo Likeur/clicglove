@@ -38,6 +38,21 @@
   "stopRecording": {
     "message": "Arrêter l'enregistrement"
   },
+  "recordingNow": {
+    "message": "Enregistrement en cours"
+  },
+  "paused": {
+    "message": "En pause"
+  },
+  "pauseRecording": {
+    "message": "Mettre en pause"
+  },
+  "resumeRecording": {
+    "message": "Reprendre"
+  },
+  "togglePause": {
+    "message": "Mettre l'enregistrement en pause ou le reprendre"
+  },
   "recordingFailed": {
     "message": "L'enregistrement a échoué : $1"
   },
@@ -93,7 +108,7 @@
     "message": "Clicglove est prêt"
   },
   "welcomeHow": {
-    "message": "Ouvre un site, clique sur l'icône Clicglove, puis sur « Filmer cet onglet ». Un nouveau clic sur l'icône arrête l'enregistrement."
+    "message": "Ouvre un site, clique sur l'icône Clicglove, puis sur « Filmer cet onglet ». Reclique sur l'icône pour mettre en pause ou arrêter."
   },
   "welcomeCamera": {
     "message": "Ta caméra et ta voix"

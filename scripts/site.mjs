@@ -1,9 +1,9 @@
-// Site de présentation, servi depuis docs/ : node scripts/site.mjs
-// Écrit la page dans les deux langues et copie ce qu'elle reprend de l'extension.
+// Presentation website, served from docs/: node scripts/site.mjs
+// Writes the page in both languages and copies what it takes from the extension.
 import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-/** Adresse de la fiche du Chrome Web Store ; vide tant que l'extension n'y est pas. */
+/** Address of the Chrome Web Store listing; empty until the extension is there. */
 const STORE = '';
 const REPO = 'https://github.com/Likeur/clicglove';
 const HOME = 'https://likeur.github.io/clicglove/';
@@ -25,11 +25,12 @@ const SHAPES = [
 function page(language) {
   const t = (en, fr) => (language === 'fr' ? fr : en);
   const base = t('', '../');
-  // L'empreinte change avec le fichier : un navigateur ne mélange jamais une page neuve et de vieux styles.
+  // The fingerprint changes with the file: a browser never mixes a new page with old styles.
   const questions = [
     [t('Is it really free?', 'C’est vraiment gratuit ?'), t('Yes. There is no paid version, account, watermark or time limit, and the code is open under the MIT license.', 'Oui. Il n’y a ni version payante, ni compte, ni filigrane, ni limite de durée, et le code est ouvert, sous licence MIT.')],
     [t('Which browsers does it work in?', 'Ça marche dans quels navigateurs ?'), t('Chrome 116 or later, on a computer. Other browsers built on Chromium, such as Edge or Brave, may work, but we haven’t tested them. Firefox and Safari don’t.', 'Dans Chrome 116 ou plus récent, sur ordinateur. D’autres navigateurs basés sur Chromium, comme Edge ou Brave, peuvent marcher, mais nous ne les avons pas testés. Firefox et Safari, non.')],
     [t('Can I record my whole screen?', 'Je peux filmer tout mon écran ?'), t('No, Clicglove records one Chrome tab. That is how it knows where you click and which cursor to draw.', 'Non, Clicglove filme un onglet de Chrome. C’est ce qui lui permet de savoir où tu cliques et quel curseur dessiner.')],
+    [t('Can I pause while recording?', 'Je peux faire une pause en filmant ?'), t('Yes. Click the icon, then Pause, and Resume when you are ready. Nothing is recorded in between, not even your voice. The Alt+Shift+P shortcut does the same.', 'Oui. Clique sur l’icône, puis sur « Mettre en pause », et sur « Reprendre » quand tu es prêt. Rien n’est enregistré entre les deux, pas même ta voix. Le raccourci Alt+Maj+P fait la même chose.')],
     [t('Does it record sound?', 'Est-ce que le son est enregistré ?'), t('Your microphone, if you turn it on. The sound of the tab is not recorded.', 'Ton micro, si tu l’actives. Le son de l’onglet n’est pas enregistré.')],
     [t('Where do my videos go?', 'Où vont mes vidéos ?'), t('They stay on your computer. Clicglove keeps only the latest recording, so save your video as an MP4 before starting another.', 'Elles restent sur ton ordinateur. Clicglove ne garde que le dernier enregistrement : sauvegarde ta vidéo en MP4 avant d’en commencer une autre.')],
     [t('How big are the files?', 'Quelle taille font les fichiers ?'), t('About 115 MB for three minutes in Smooth, at 60 frames per second. Light runs at 30 and takes about half the space.', 'Environ 115 Mo pour trois minutes en Fluide, à 60 images par seconde. Légère passe à 30 et prend environ deux fois moins de place.')],
@@ -49,7 +50,7 @@ function page(language) {
       [t('Download', 'Télécharge'), t(`Get <a href="${REPO}/archive/refs/heads/main.zip">the ZIP from GitHub</a> and unzip it.`, `Récupère <a href="${REPO}/archive/refs/heads/main.zip">le ZIP sur GitHub</a>, puis décompresse-le.`)],
       [t('Load it in Chrome', 'Charge-la dans Chrome'), t('Go to <code>chrome://extensions</code>, turn on developer mode, click “Load unpacked” and pick the <code>extension</code> folder.', "Va sur <code>chrome://extensions</code>, active le mode développeur, clique sur « Charger l'extension non empaquetée » et choisis le dossier <code>extension</code>.")]
     ];
-  steps.push([t('Record', 'Filme'), t('On any website, click the Clicglove icon, then “Record this tab”. Click the icon again to stop: the editor opens.', "Sur un site, clique sur l'icône Clicglove, puis sur « Filmer cet onglet ». Reclique sur l'icône pour arrêter : l'éditeur s'ouvre.")]);
+  steps.push([t('Record', 'Filme'), t('On any website, click the Clicglove icon, then “Record this tab”. Click the icon again to pause or stop. When you stop, the editor opens.', "Sur un site, clique sur l'icône Clicglove, puis sur « Filmer cet onglet ». Reclique sur l'icône pour mettre en pause ou arrêter. À l'arrêt, l'éditeur s'ouvre.")]);
 
   return `<!doctype html>
 <html lang="${language}">
@@ -199,6 +200,6 @@ copy('node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.
 copy('node_modules/@fontsource-variable/figtree/LICENSE', 'fonts/figtree.LICENSE');
 
 writeFileSync(`${docs}index.html`, page('en'));
-// Espaces insécables autour des guillemets et avant les deux-points.
+// Non-breaking spaces around quotation marks and before colons.
 writeFileSync(`${docs}fr/index.html`, page('fr').replace(/« | (?=[»:])/g, (s) => s.replace(' ', '\u00a0')));
 writeFileSync(`${docs}.nojekyll`, '');

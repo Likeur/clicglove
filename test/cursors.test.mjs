@@ -1,4 +1,4 @@
-// Chaque curseur CSS doit donner la bonne forme, et chaque forme un dessin complet.
+// Every CSS cursor must give the right shape, and every shape a complete drawing.
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { mkdirSync } from 'node:fs';
@@ -19,18 +19,18 @@ const expected = {
   'url(x.png) 4 4, grab': 'openHand', 'url(x.png), auto': 'arrow'
 };
 
-test('formes de curseur', async (t) => {
+test('cursor shapes', async (t) => {
   const browser = await puppeteer.launch({ executablePath, headless: true, defaultViewport: { width: 1200, height: 760 } });
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.setContent(`<style>body{margin:0}div{position:absolute;width:40px;height:40px}</style>${Object.keys(expected).map((css, i) => `<div style="left:${(i % 20) * 50}px;top:${Math.floor(i / 20) * 50}px;cursor:${css}"></div>`).join('')}`);
   for (const file of ['cursor.js', 'watch.js']) await page.addScriptTag({ path: new URL(`../extension/${file}`, import.meta.url).pathname });
   await page.evaluate(() => { window.seen = []; window.watch = ClicgloveWatch((e) => seen.push(e)); });
-  // Le vrai curseur est masqué comme pendant un enregistrement : la forme doit être lue quand même.
+  // The real cursor is hidden as it is while recording: the shape must be read all the same.
   await page.addStyleTag({ content: '*:not([data-clicglove-peek]){cursor:none!important}' });
 
-  await t.test('lecture', async () => {
-    // La règle de la page est ici du même niveau que le style des éléments, d'où `!important` : lu seulement si l'attribut la lève.
+  await t.test('reading', async () => {
+    // Here the page's rule has the same weight as the element styles, hence `!important`: only read if the attribute lifts it.
     const found = {};
     for (const [i, css] of Object.keys(expected).entries()) {
       await page.mouse.move((i % 20) * 50 + 20, Math.floor(i / 20) * 50 + 20);
@@ -39,7 +39,7 @@ test('formes de curseur', async (t) => {
     assert.deepEqual(found, expected);
   });
 
-  await t.test('main qui se referme au clic', async () => {
+  await t.test('hand closing on click', async () => {
     const kinds = await page.evaluate(async () => {
       const box = document.querySelector('div');
       box.style.cursor = 'grab';
@@ -56,7 +56,7 @@ test('formes de curseur', async (t) => {
     assert.deepEqual(kinds, ['closedHand', 'openHand']);
   });
 
-  await t.test('dessins', async () => {
+  await t.test('drawings', async () => {
     const drawn = await page.evaluate(() => {
       const { kinds, art, tip, BOX } = ClicgloveCursor;
       document.body.innerHTML = '';
@@ -80,8 +80,8 @@ test('formes de curseur', async (t) => {
         return { kind, filled, cut };
       });
     });
-    await page.screenshot({ path: `${out}curseurs.png` });
+    await page.screenshot({ path: `${out}cursors.png` });
     assert.deepEqual(new Set(drawn.map((d) => d.kind)), new Set(Object.values(expected).filter((kind) => kind !== 'none')));
-    for (const { kind, filled, cut } of drawn) assert.ok(filled > 3000 && cut === 0, `${kind} : ${filled} points, ${cut} coupés`);
+    for (const { kind, filled, cut } of drawn) assert.ok(filled > 3000 && cut === 0, `${kind}: ${filled} pixels, ${cut} cut off`);
   });
 });

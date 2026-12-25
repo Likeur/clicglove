@@ -1,5 +1,5 @@
-// Fonds de la vidéo. Le nom sert aussi de clé pour son texte.
-// Coin haut gauche, coin bas droite, puis halo facultatif en haut à droite.
+// Video backdrops. The name is also the key of its label.
+// Top left color, bottom right color, then an optional glow at the top right.
 const TINTS = [
   ['ember', '#e8ab66', '#e34536'],
   ['peach', '#ffdcae', '#ff8f7a'],

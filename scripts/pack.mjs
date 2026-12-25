@@ -1,4 +1,4 @@
-// Paquet à déposer sur le Chrome Web Store.
+// Package to upload to the Chrome Web Store.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 

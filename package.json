@@ -1,7 +1,7 @@
 {
   "name": "clicglove",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "description": "Record a Chrome tab with automatic zooms, a cartoon cursor and a camera bubble.",
   "type": "module",
@@ -11,7 +11,7 @@
     "images": "node scripts/images.mjs en && node scripts/images.mjs fr",
     "site": "node scripts/site.mjs",
     "pack": "node scripts/pack.mjs",
-    "test": "node test/e2e.mjs accorde & A=$!; node test/e2e.mjs refuse & B=$!; node --test test/*.test.mjs; C=$?; wait $A; A=$?; wait $B; B=$?; exit $((A + B + C))"
+    "test": "node test/e2e.mjs granted & A=$!; node test/e2e.mjs denied & B=$!; node test/pause.mjs & P=$!; node --test test/*.test.mjs; C=$?; wait $A; A=$?; wait $B; B=$?; wait $P; P=$?; exit $((A + B + C + P))"
   },
   "devDependencies": {
     "@fontsource-variable/figtree": "^5.3.1",

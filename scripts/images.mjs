@@ -1,5 +1,5 @@
-// Images de la fiche du store, dans une langue : node scripts/images.mjs en|fr
-// L'extension filme une page fictive, avec un personnage dessiné à la place de la caméra.
+// Store listing images, in one language: node scripts/images.mjs en|fr
+// The extension records a made-up page, with a drawn character in place of the camera.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
@@ -40,7 +40,7 @@ const id = createHash('sha256').update(extensionPath).digest('hex').slice(0, 32)
 mkdirSync(`${workspace}/profile/Default`, { recursive: true });
 writeFileSync(`${workspace}/profile/Default/Preferences`, JSON.stringify({ profile: { content_settings: { exceptions: { media_stream_camera: { [`chrome-extension://${id}/,*`]: { setting: 1 } } } } } }));
 
-// Personnage dessiné, passé à Chrome comme image de caméra.
+// Drawn character, given to Chrome as the camera picture.
 const artist = await launch({ defaultViewport: { width: 1280, height: 720 } });
 const easel = await artist.newPage();
 await easel.setContent(`<body style="margin:0"><svg width="1280" height="720"><rect width="1280" height="720" fill="#bfe3d2"/><circle cx="1010" cy="160" r="70" fill="#fff3c4"/>
@@ -93,17 +93,20 @@ try {
   await page.mouse.click(...from);
   await wait(3200);
   await page.triggerExtensionAction(extension);
+  const control = await (await browser.waitForTarget((t) => t.url().endsWith('recording.html'))).asPage();
+  await control.waitForFunction(() => document.body.dataset.ready);
+  control.click('#stop').catch(() => {});
   const editor = await (await browser.waitForTarget((t) => t.type() === 'page' && t.url().endsWith('editor.html'))).asPage();
   await editor.setViewport({ width: 1280, height: 800 });
   await editor.waitForFunction(() => document.body.dataset.ready);
   await editor.bringToFront();
-  // Au moment où la main vise le bouton de la fenêtre.
+  // When the hand aims at the dialog button.
   const at = await editor.evaluate(async () => {
-    const project = JSON.parse(await (await (await import('./store.js')).load('projet.json')).text());
+    const project = JSON.parse(await (await (await import('./store.js')).load('project.json')).text());
     return (project.pointer.findLast((e) => e.type === 'down').time - 0.4) / project.duration;
   });
   const ruler = await editor.$eval('.ruler', (e) => { const b = e.getBoundingClientRect(); return [b.left, b.width, b.top + b.height / 2]; });
-  // Une deuxième scène, côte à côte, pour la fin.
+  // A second scene, side by side, for the ending.
   await editor.mouse.click(ruler[0] + ruler[1] * Math.min(at + 0.16, 0.9), ruler[2]);
   await editor.keyboard.press('s');
   await editor.keyboard.press('2');
@@ -113,7 +116,7 @@ try {
   await editor.screenshot({ path: `${out}1-editor.png` });
   const frame = await editor.$eval('#canvas', (e) => e.toDataURL());
 
-  // Affiches : une image de la vidéo, les formes du curseur, puis la petite vignette.
+  // Posters: a frame of the video, the cursor shapes, then the small tile.
   const poster = await browser.newPage();
   const show = async (name, width, height, body) => {
     await poster.setViewport({ width, height, deviceScaleFactor: 1 });

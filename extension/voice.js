@@ -1,10 +1,10 @@
-// Voix montée : les passages gardés, bout à bout, à l'échantillon près.
+// Edited voice: the kept parts, end to end, accurate to the sample.
 import { AudioSample, AudioSampleSink } from './vendor/mediabunny.min.mjs';
 
-/** Fondu aux coupes, en secondes : sans lui, chaque raccord claque. */
+/** Fade at the cuts, in seconds: without it, every join clicks. */
 const FADE = 0.005;
 
-/** Blocs de son de la vidéo finale. `start` : début du fichier dans l'enregistrement. */
+/** Sound blocks of the final video. `start`: beginning of the file within the recording. */
 export async function* editedVoice(track, start, ranges) {
   const rate = await track.getSampleRate();
   const channels = await track.getNumberOfChannels();
@@ -25,7 +25,7 @@ export async function* editedVoice(track, start, ranges) {
 
   for (const range of ranges) {
     const first = Math.round((range.start - start) * rate);
-    // La fin se cale sur la vidéo finale : les arrondis ne s'accumulent pas d'une coupe à l'autre.
+    // The end follows the final video: rounding does not add up from one cut to the next.
     const last = first + Math.round((range.at + range.end - range.start) * rate) - written;
     let position = first;
     for await (const sample of sink.samples(Math.max(0, first / rate), Math.max(0, last / rate))) {

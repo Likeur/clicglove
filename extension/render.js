@@ -12,15 +12,15 @@ import { editedVoice } from './voice.js';
 const read = (file) => new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
 const drawable = (sample) => sample && { width: sample.displayWidth, height: sample.displayHeight, draw: (...args) => sample.draw(...args) };
 
-/** Heure d'origine de chaque image finale, prise en son milieu pour ne jamais tomber juste avant une image source. */
+/** Original time of each final frame, taken at its middle so it never falls just before a source frame. */
 export function frameTimes(ranges, fps) {
   const total = Math.max(1, Math.floor(finalDuration(ranges) * fps + 1e-6));
   return Array.from({ length: total }, (_, index) => toSource(ranges, (index + 0.5) / fps));
 }
 
-/** Rend une fonction qui écrit la voix jusqu'à une heure donnée de la vidéo finale. */
+/** Returns a function that writes the voice up to a given time of the final video. */
 async function voiceWriter(output, project, ranges) {
-  const track = project.mic && (await read(await load('voix.mp4')).getPrimaryAudioTrack());
+  const track = project.mic && (await read(await load('voice.mp4')).getPrimaryAudioTrack());
   if (!track) return async () => {};
   const codec = await getFirstEncodableAudioCodec(['aac', 'opus']);
   const source = new AudioSampleSource({ codec, bitrate: VOICE });
@@ -36,7 +36,7 @@ async function voiceWriter(output, project, ranges) {
   };
 }
 
-/** Images de la caméra aux heures demandées, ou rien. */
+/** Camera frames at the requested times, or nothing. */
 async function cameraFrames(project, times) {
   const track = project.camera && (await read(await load('camera.mp4')).getPrimaryVideoTrack());
   if (!track) return null;
@@ -46,25 +46,25 @@ async function cameraFrames(project, times) {
   let index = 0;
   return async () => {
     const { value } = await samples.next();
-    // Caméra débranchée en route : la bulle s'efface au lieu de rester figée.
+    // Camera unplugged along the way: the bubble disappears instead of staying frozen.
     if (local[index++] <= end + 0.5) return value ?? null;
     value?.close();
     return null;
   };
 }
 
-/** Débit mesuré sur une vraie démo : en dessous, le texte bave quand la page défile. 5 Mb/s en 1920 × 1200. */
+/** Bitrate measured on a real demo: any lower and text smears when the page scrolls. 5 Mb/s at 1920 × 1200. */
 export const movieBitrate = (width, height, fps = 60) => Math.round(5e6 * ((width * height) / 2.3e6) ** 0.75 * (fps / 60));
 const VOICE = 128_000;
 const LONG_EDGE = 1920;
 
-/** Taille attendue, en octets. Une page immobile donne moins. */
+/** Expected size, in bytes. A still page gives less. */
 export function movieSize(project, length, fps) {
   const { width, height } = canvasSize(project, LONG_EDGE);
   return ((movieBitrate(width, height, fps) + (project.mic ? VOICE : 0)) * length) / 8;
 }
 
-/** Rend le montage en MP4, image par image. `signal` permet d'annuler. */
+/** Renders the edits to MP4, frame by frame. `signal` allows cancelling. */
 export async function exportMovie(movie, project, edits, { fps = 60, longEdge = LONG_EDGE, onProgress, signal } = {}) {
   const track = await read(movie).getPrimaryVideoTrack();
   if (!track) throw failure('noVideoTrack');

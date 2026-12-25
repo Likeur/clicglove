@@ -1,7 +1,7 @@
-// Observe la souris dans un document, page ou contenu intégré, et reconnaît la forme du curseur.
-// Aucune touche n'est lue : seulement l'heure des frappes.
+// Watches the mouse in a document, page or embedded frame, and recognizes the cursor shape.
+// No key is ever read: only the time of each key press.
 globalThis.ClicgloveWatch ??= (emit) => {
-  // `performance` s'arrête pendant la veille : un onglet ouvert depuis hier aurait des heures de retard.
+  // `performance` stops during sleep: a tab open since yesterday would be hours behind.
   const shift = Date.now() - performance.timeOrigin - performance.now();
   const now = () => performance.timeOrigin + performance.now() + shift;
 
@@ -20,7 +20,7 @@ globalThis.ClicgloveWatch ??= (emit) => {
   let pressed = false;
   let latest = null;
 
-  // Le masquage donne `none` partout : on le lève sur l'élément et ses parents, le temps de lire, sans rien afficher.
+  // Hiding gives `none` everywhere: lift it on the element and its parents, just long enough to read, without showing anything.
   let peeked = { target: null, until: 0, css: 'auto' };
   function cssCursor(target) {
     if (!(target instanceof Element)) return 'auto';
@@ -34,12 +34,12 @@ globalThis.ClicgloveWatch ??= (emit) => {
     return css;
   }
 
-  // `auto` laisse le navigateur choisir : on refait son choix pour les cas courants.
+  // `auto` lets the browser choose: make the same choice for the common cases.
   function overText(target, x, y) {
     if (getComputedStyle(target).userSelect === 'none') return false;
     const range = document.caretRangeFromPoint(x, y);
     if (range?.startContainer.nodeType !== Node.TEXT_NODE) return false;
-    // Le navigateur renvoie le texte le plus proche : on vérifie que la souris est bien dessus.
+    // The browser returns the nearest text: check that the mouse is really over it.
     range.selectNodeContents(range.startContainer);
     return [...range.getClientRects()].some((r) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
   }
@@ -55,19 +55,19 @@ globalThis.ClicgloveWatch ??= (emit) => {
 
   const isFrame = (node) => node instanceof HTMLIFrameElement;
 
-  /** `sx`, `sy` : place dans la fenêtre du navigateur, la même vue de la page ou d'un contenu intégré. */
+  /** `sx`, `sy`: position in the browser window, the same whether seen from the page or an embedded frame. */
   function place(type, e, target) {
     const { clientX: x, clientY: y } = e;
     const sx = e.screenX - screenX;
     const sy = e.screenY - screenY;
-    // Au-dessus d'un contenu intégré, c'est à lui de dire la forme.
+    // Over an embedded frame, it is up to the frame to tell the shape.
     const into = isFrame(target);
     const kind = into ? null : shape(target, x, y);
     latest = { target, x, y, sx, sy, kind, into };
     emit({ t: now(), type, x, y, sx, sy, pressed, kind, into });
   }
 
-  /** La page change souvent de curseur en réponse au clic (main qui se ferme) : on relit juste après. */
+  /** Pages often change the cursor in response to a click (a closing hand): read it again right after. */
   function reread() {
     peeked.until = 0;
     requestAnimationFrame(() => {
@@ -80,7 +80,7 @@ globalThis.ClicgloveWatch ??= (emit) => {
     });
   }
 
-  // Un déplacement par image suffit, et la page n'est pas ralentie.
+  // One move per frame is enough, and the page is not slowed down.
   const onMove = (e) => place('move', e.getCoalescedEvents?.().at(-1) ?? e, e.target);
   const onDrag = (e) => place('move', e, e.target);
   const onDown = (e) => { pressed = true; place('down', e, e.target); reread(); };
@@ -94,7 +94,7 @@ globalThis.ClicgloveWatch ??= (emit) => {
   ];
   for (const [name, handler] of listeners) addEventListener(name, handler, { capture: true, passive: true });
 
-  // Un contenu intégré arrivé ou rechargé en cours de route doit être suivi à son tour.
+  // An embedded frame that arrives or reloads along the way must be tracked too.
   let asking = 0;
   const askFrames = () => {
     clearTimeout(asking);

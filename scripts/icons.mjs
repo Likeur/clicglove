@@ -1,4 +1,4 @@
-// Dessine l'icône avec le gant du curseur.
+// Draws the icon with the cursor's glove.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { launch } from './browser.mjs';
 
@@ -11,7 +11,7 @@ for (const size of [16, 32, 48, 128]) {
   const url = await page.evaluate((size) => {
     const big = new OffscreenCanvas(1024, 1024);
     const c = big.getContext('2d');
-    // Le store demande 16 px de marge autour de la grande icône ; les petites occupent toute la place.
+    // The store asks for a 16 px margin around the large icon; the small ones use all the room.
     const pad = size === 128 ? 128 : 0;
     const side = 1024 - pad * 2;
     const paint = c.createLinearGradient(pad, pad, pad + side, pad + side);
@@ -27,7 +27,7 @@ for (const size of [16, 32, 48, 128]) {
     const [x, y] = [pad + side / 2 - 128 * unit, pad + side / 2 - 134 * unit];
     if (size >= 48) c.drawImage(spark, x + 6 * unit, y - 24 * unit, 120 * unit, 120 * unit);
     c.drawImage(art('link'), x, y + (size >= 48 ? 22 * unit : 0), 240 * unit, 290 * unit);
-    // Réductions successives : plus net qu'en une fois.
+    // Successive reductions: sharper than doing it in one go.
     let from = big;
     while (from.width > size * 2) {
       const half = new OffscreenCanvas(from.width / 2, from.width / 2);

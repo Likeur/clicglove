@@ -1,4 +1,4 @@
-// Timeline : plans, zooms, bornes et tête de lecture. Temps de l'enregistrement d'origine.
+// Timeline: clips, zooms, trims and playhead. Times are those of the original recording.
 import { number, t } from './text.js';
 import { clipEnd, moveScene, moveZoom, resizeZoom, sceneEnd, trim } from './montage.js';
 
@@ -20,7 +20,7 @@ const make = (tag, className, parent) => {
   return element;
 };
 
-/** `on` : { seek(time), select(selection), change(edits, final) }. */
+/** `on`: { seek(time), select(selection), change(edits, final) }. */
 export class Timeline {
   constructor(root, duration, on) {
     this.root = root;
@@ -44,7 +44,7 @@ export class Timeline {
     this.head = make('div', 'head', this.track);
     this.track.addEventListener('pointerdown', (event) => this.press(event));
     this.track.addEventListener('click', (event) => {
-      // Clavier : Entrée sur un bloc le sélectionne. La souris est déjà traitée.
+      // Keyboard: Enter on a block selects it. The mouse is already handled.
       if (event.detail === 0) this.on.select(this.selectionOf(event.target));
     });
     new ResizeObserver(() => this.drawRuler()).observe(root);
@@ -77,7 +77,7 @@ export class Timeline {
     return Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1) * this.duration;
   }
 
-  /** Colle au repère le plus proche (tête de lecture, coupes) s'il est à quelques pixels. */
+  /** Snaps to the nearest mark (playhead, cuts) if it is a few pixels away. */
   snap(time) {
     const reach = (SNAP / this.track.clientWidth) * this.duration;
     const marks = [this.time, 0, this.duration, ...this.edits.clips.map((clip) => clip.start)];
@@ -100,7 +100,7 @@ export class Timeline {
     const from = this.edits;
     const origin = this.timeAt(event);
     const zoom = selection?.zoom && from.zooms.find((z) => z.id === selection.zoom);
-    // Une poignée part de sa place exacte, où qu'on la saisisse.
+    // A handle starts from its exact position, wherever it is grabbed.
     const scene = handle && from.scenes.find((s) => s.id === selection.scene);
     const held = side ? from[side === 'start' ? 'trimStart' : 'trimEnd'] : handle ? (scene ?? zoom)[handle] : origin;
     let moved = false;
@@ -135,7 +135,7 @@ export class Timeline {
     addEventListener('pointercancel', end, { signal });
   }
 
-  /** Réutilise les blocs existants : un bloc garde le clavier pendant qu'on le modifie. */
+  /** Reuses the existing blocks: a block keeps focus while it is being changed. */
   node(key, lane, build) {
     let node = this.nodes.get(key);
     if (!node) {
@@ -197,7 +197,7 @@ export class Timeline {
     this.edges.end.style.width = this.percent(this.duration - edits.trimEnd);
   }
 
-  /** Scène sous la tête de lecture : c'est elle que règle le panneau. */
+  /** Scene under the playhead: the one the panel adjusts. */
   setScene(id) {
     for (const node of this.scenes.children) node.classList.toggle('current', node.dataset.scene === id);
   }

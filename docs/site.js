@@ -1,4 +1,4 @@
-// Les curseurs sont ceux de l'extension : cursor.js en est une copie, faite par scripts/site.mjs.
+// The cursors are the extension's: cursor.js is a copy, made by scripts/site.mjs.
 {
   const { BOX, tip, art, spark } = ClicgloveCursor;
   const $ = (id) => document.getElementById(id);
@@ -14,7 +14,7 @@
     return canvas;
   }
 
-  /** Forme en curseur CSS : le navigateur la déplace lui-même, donc sans retard. */
+  /** A shape as a CSS cursor: the browser moves it itself, so there is no lag. */
   function css(kind, fallback) {
     const width = 62;
     const scale = width / BOX.width;
@@ -37,7 +37,7 @@
   }
   document.querySelector('.glove').append(picture('link'));
 
-  // Bulle caméra.
+  // Camera bubble.
   const look = () => {
     for (const name of ['layout', 'shape', 'corner']) $('frame').dataset[name] = document.querySelector(`[name=${name}]:checked`).value;
     for (const field of document.querySelectorAll('.only')) field.disabled = $('frame').dataset.layout !== 'bubble';
@@ -45,7 +45,7 @@
   document.querySelector('.camera').addEventListener('change', look);
   look();
 
-  // Vidéo : muette au départ, sinon le navigateur refuse de la lancer seule. Le son la reprend au début.
+  // Video: muted at first, or the browser refuses to start it alone. Turning the sound on restarts it.
   const [film, roll, sound] = ['film', 'roll', 'sound'].map($);
   let rolling = true;
   const start = () => film.play().catch(() => {});
@@ -64,9 +64,9 @@
     else if (rolling) start();
   }, { threshold: 0.2 }).observe(film);
 
-  // Animations : seulement des transformations et de l'opacité, que le navigateur calcule sans remettre en page.
+  // Animations: only transforms and opacity, which the browser computes without a new layout.
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    // Apparition : ce qui est sous l'écran attend d'y entrer. Sans script, tout est déjà là.
+    // Entrance: what is below the screen waits to come into view. Without scripts, everything is already there.
     const arrive = new IntersectionObserver((entries) => {
       entries.filter((entry) => entry.isIntersecting).forEach(({ target }, index) => {
         arrive.unobserve(target);
@@ -87,7 +87,7 @@
       arrive.observe(item);
     }
 
-    // Clic : les mêmes éclats que dans les vidéos.
+    // Click: the same burst as in the videos.
     addEventListener('pointerdown', ({ clientX, clientY }) => {
       const burst = picture('spark', 70);
       burst.className = 'burst';
@@ -98,7 +98,7 @@
     });
 
     if (matchMedia('(hover:hover)').matches) {
-      /** Au plus un calcul par image affichée, quel que soit le rythme de la souris. */
+      /** At most one computation per displayed frame, whatever the pace of the mouse. */
       const track = (area, move, leave) => {
         let last = null;
         area.addEventListener('pointermove', (event) => {
@@ -108,7 +108,7 @@
         area.addEventListener('pointerleave', () => { last = null; leave(); });
       };
 
-      // Le bouton est attiré par la souris.
+      // The button is drawn to the mouse.
       const button = document.querySelector('.button');
       track(button, ({ clientX, clientY }) => {
         const box = button.parentElement.getBoundingClientRect();
@@ -116,7 +116,7 @@
         button.style.translate = `${x * 0.14}px ${y * 0.3}px`;
       }, () => { button.style.translate = ''; });
 
-      // La vidéo se penche vers elle.
+      // The video leans towards it.
       const hero = document.querySelector('.hero');
       track(hero, ({ clientX, clientY }) => {
         const box = hero.getBoundingClientRect();
@@ -124,7 +124,7 @@
         film.style.transform = `perspective(1100px) rotateY(${x * 7}deg) rotateX(${y * -6}deg)`;
       }, () => { film.style.transform = ''; });
 
-      // Les curseurs voisins gonflent à son approche.
+      // Nearby cursors swell as it approaches.
       const shapes = $('shapes');
       const drawings = [...shapes.querySelectorAll('canvas')];
       track(shapes, ({ clientX, clientY }) => {
@@ -136,20 +136,20 @@
         });
       }, () => { for (const drawing of drawings) drawing.style.scale = ''; });
 
-      // Le grand gant se tourne vers la souris, en pivotant sur son poignet.
+      // The big glove turns towards the mouse, pivoting on its wrist.
       const install = document.querySelector('.install');
       const glove = document.querySelector('.glove canvas');
       track(install, ({ clientX, clientY }) => {
         const box = glove.offsetParent.getBoundingClientRect();
         const [x, y] = [box.left + glove.offsetLeft + glove.offsetWidth * 0.5, box.top + glove.offsetTop + glove.offsetHeight * 0.82];
         const angle = (Math.atan2(clientX - x, y - clientY) * 180) / Math.PI + 14;
-        // Il suit de loin : à pleine amplitude, le doigt couvrirait les étapes. Et il reste penché, jamais dressé.
+        // It follows from afar: at full range, the finger would cover the steps. And it stays tilted, never upright.
         glove.style.rotate = `${Math.min(Math.max(angle * 0.2 - 9, -18), 4)}deg`;
       }, () => { glove.style.rotate = ''; });
     }
   }
 
-  // Démo : une main joue la scène, jusqu'à ce que le visiteur clique dedans.
+  // Demo: a hand plays the scene until the visitor clicks inside.
   const [WIDTH, HEIGHT, ZOOM, HAND] = [900, 600, 1.8, 118];
   const [stage, screen, lens, hand, dialog, input, play] = ['stage', 'screen', 'lens', 'hand', 'dialog', 'name', 'play'].map($);
   new ResizeObserver(() => screen.style.setProperty('--fit', screen.clientWidth / WIDTH)).observe(screen);
@@ -166,7 +166,7 @@
   Object.assign(burst.style, { left: '-45px', top: '-45px' });
   hand.append(burst);
 
-  /** Cadre la page autour d'un point, sans dépasser ses bords. */
+  /** Frames the page around a point, without going past its edges. */
   function frame(zoom, x = WIDTH / 2, y = HEIGHT / 2) {
     const [w, h] = [WIDTH / zoom / 2, HEIGHT / zoom / 2];
     const [cx, cy] = [Math.min(Math.max(x, w), WIDTH - w), Math.min(Math.max(y, h), HEIGHT - h)];
@@ -174,7 +174,7 @@
   }
   const wear = (kind) => { for (const name in shapes) shapes[name].classList.toggle('on', name === kind); };
   const move = (x, y) => { hand.style.translate = `${x}px ${y}px`; };
-  /** Centre d'un élément, en unités de la page filmée. */
+  /** Center of an element, in units of the recorded page. */
   function centre(element) {
     let [x, y] = [element.offsetWidth / 2, element.offsetHeight / 2];
     for (let e = element; e !== lens; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
@@ -240,7 +240,7 @@
         await wait(1800);
       }
     } catch (reason) {
-      // Interrompue : une autre scène ou le visiteur a pris la main.
+      // Interrupted: another scene or the visitor took over.
       if (reason !== run) throw reason;
     }
   }
@@ -254,7 +254,7 @@
     if (wanted) update();
   }, { threshold: 0.2 }).observe(stage);
 
-  // Le visiteur prend la main : même zoom, sur ses propres clics.
+  // The visitor takes over: same zoom, on their own clicks.
   let rest;
   let near = false;
   const back = () => { near = false; lens.classList.remove('follow'); frame(1); };
@@ -268,7 +268,7 @@
     stop();
     label();
     hand.classList.add('gone');
-    // Un clic au clavier n'a pas de position.
+    // A keyboard click has no position.
     if (event.detail) {
       lens.classList.remove('follow');
       frame(ZOOM, ...aim(event));
@@ -282,7 +282,7 @@
     frame(ZOOM, ...aim(event));
     linger();
   });
-  /** Garde le champ et son bouton dans le cadre pendant qu'on écrit. */
+  /** Keeps the field and its button in the frame while typing. */
   function write() {
     const [x, y] = centre(input);
     lens.classList.remove('follow');

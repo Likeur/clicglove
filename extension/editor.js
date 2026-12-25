@@ -5,7 +5,7 @@ import { Panel } from './panel.js';
 import { Preview } from './preview.js';
 import { exportMovie, movieSize } from './render.js';
 import { change, settings } from './settings.js';
-import { load, save } from './store.js';
+import { adopt, load, save } from './store.js';
 import { number, readable, t, translate } from './text.js';
 import { clock, Timeline } from './timeline.js';
 
@@ -26,7 +26,7 @@ let shown = null;
 const past = [];
 const future = [];
 
-/** Affiche un montage sans le retenir : c'est ce qui se passe pendant qu'on glisse. */
+/** Shows edits without keeping them: this is what happens during a drag. */
 function show(next) {
   edits = next;
   preview.setEdits(edits);
@@ -36,7 +36,7 @@ function show(next) {
 }
 
 let saved;
-/** Retient un montage : il devient annulable, et on le retrouve en rouvrant la page. */
+/** Keeps edits: they can be undone, and are still there when the page is reopened. */
 function commit(next, from = saved) {
   if (next === from) { show(next); return; }
   past.push(from);
@@ -84,7 +84,7 @@ function showPanels() {
   showScene();
 }
 
-/** Le panneau règle toujours la scène qu'on voit, celle sous la tête de lecture. */
+/** The panel always adjusts the scene on screen, the one under the playhead. */
 function showScene() {
   const scene = sceneAt(edits, preview.time);
   shown = scene;
@@ -170,17 +170,17 @@ addEventListener('keydown', (event) => {
     return;
   }
   if (event.metaKey || event.ctrlKey || event.altKey) return;
-  // Une réglette ou un choix garde ses flèches ; le reste du clavier commande toujours le montage.
+  // A slider or a choice keeps its arrow keys; every other key still controls the editor.
   if (event.target.matches('input') && /^(Arrow|Home|End|Page)/.test(event.key)) return;
   const work = keys[event.key.length === 1 ? event.key.toLowerCase() : event.key];
   if (!work) return;
   event.preventDefault();
   work(event);
 });
-// Espace lit la vidéo partout, même quand un bouton a le clavier. Entrée continue de l'activer.
+// Space plays the video everywhere, even when a button has focus. Enter still activates it.
 addEventListener('keyup', (event) => { if (event.key === ' ' && event.target.matches('button, input') && !document.querySelector('dialog[open]')) event.preventDefault(); });
 
-/** Point de l'aperçu en hauteurs d'image, l'unité de layout.js. */
+/** A point in the preview, in image heights, the unit of layout.js. */
 function pointOn(event) {
   const box = $('canvas').getBoundingClientRect();
   return { x: (event.clientX - box.left) / box.height, y: (event.clientY - box.top) / box.height };
@@ -194,7 +194,7 @@ function overBubble(event) {
   return x > camera.x && x < camera.x + camera.w && y > camera.y && y < camera.y + camera.h;
 }
 
-/** La bulle se glisse aussi dans l'image, vers le coin de son choix. */
+/** The bubble can also be dragged in the picture, to any corner. */
 function holdBubble(event) {
   if (event.button !== 0 || !overBubble(event)) return;
   event.preventDefault();
@@ -286,8 +286,9 @@ function connect() {
 }
 
 async function begin() {
-  project = JSON.parse(await (await load('projet.json')).text());
-  screen = await load('ecran.mp4');
+  await adopt();
+  project = JSON.parse(await (await load('project.json')).text());
+  screen = await load('screen.mp4');
   $('editor').hidden = false;
   timeline = new Timeline($('timeline'), project.duration, {
     seek: (time) => { preview.pause(); preview.seek(time); },
@@ -295,7 +296,7 @@ async function begin() {
     change: (next, final) => (final ? commit(next) : show(next))
   });
   preview = await Preview.open($('canvas'), project, {
-    screen, camera: project.camera && (await load('camera.mp4')), voice: project.mic && (await load('voix.mp4'))
+    screen, camera: project.camera && (await load('camera.mp4')), voice: project.mic && (await load('voice.mp4'))
   }, (time) => { timeline.setTime(time, preview.playing); showTime(); });
 
   const stored = await optional('montage.json').then(async (file) => file && JSON.parse(await file.text())).catch(() => null);
@@ -312,11 +313,11 @@ async function begin() {
   show(saved);
   preview.seek(preview.ranges[0].start);
   $('export').disabled = false;
-  document.body.dataset.ready = 'oui';
+  document.body.dataset.ready = 'yes';
 }
 
 begin().catch((error) => {
   $('editor').hidden = true;
   say(error.name === 'NotFoundError' ? t('noRecording') : t('editorFailed', readable(error.message)));
-  document.body.dataset.ready = 'erreur';
+  document.body.dataset.ready = 'error';
 });

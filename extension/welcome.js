@@ -29,7 +29,7 @@ async function showDevices() {
 }
 
 devices.addEventListener('click', async () => {
-  // Ensemble d'abord, pour une seule question ; séparément si l'un des deux manque.
+  // Together first, for a single question; separately if one of them is missing.
   const both = await reach('camera', { video: true, audio: true });
   if (both) change({ mic: true });
   else {
@@ -40,4 +40,4 @@ devices.addEventListener('click', async () => {
   await showDevices();
 });
 await showDevices();
-document.body.dataset.ready = 'oui';
+document.body.dataset.ready = 'yes';

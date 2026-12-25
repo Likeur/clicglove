@@ -1,10 +1,10 @@
-// Dans la page filmée : relève la souris et affiche le curseur cartoon, à la place du vrai.
-// Chrome filme toujours le vrai curseur, sauf si la page le masque : background.js s'en charge.
+// In the recorded page: reads the mouse and shows the cartoon cursor instead of the real one.
+// Chrome always records the real cursor unless the page hides it: background.js takes care of that.
 (() => {
   window.__clicgloveStop?.();
   const { last: from, zoom: startZoom } = globalThis.__clicgloveFrom;
 
-  // Le curseur visible : un calque au-dessus de tout, invisible pour la souris.
+  // The visible cursor: a layer above everything, which the mouse goes through.
   const { BOX, tip, art, spark } = globalThis.ClicgloveCursor;
   const host = document.createElement('div');
   host.popover = 'manual';
@@ -31,7 +31,7 @@
 
   let shown = null;
   function show(x, y, kind, pressed) {
-    // La page masque elle-même le curseur (jeu, lecteur vidéo) : on fait pareil.
+    // The page hides the cursor itself (game, video player): do the same.
     layer.style.display = kind === 'none' ? 'none' : 'block';
     if (kind === 'none') return;
     layer.style.transform = `translate(${x}px, ${y}px) scale(${unit()})`;
@@ -44,7 +44,7 @@
     hand(kind).style.transform = pressed ? 'scale(0.86) rotate(-0.1rad)' : 'none';
   }
 
-  // Une fenêtre modale ou le plein écran passe devant : on repasse au-dessus.
+  // A modal or full screen comes in front: go back on top.
   function raise() {
     if (!host.isConnected) document.documentElement.append(host);
     if (host.matches(':popover-open')) host.hidePopover();
@@ -60,7 +60,7 @@
     chrome.runtime.sendMessage({ to: 'offscreen', type: 'pointer', events }).catch(() => {});
   }
 
-  /** Heure du dernier relevé affiché : un relevé plus ancien, arrivé en retard d'un contenu intégré, est ignoré. */
+  /** Time of the last event shown: an older one, arriving late from an embedded frame, is ignored. */
   let seenAt = 0;
   let kind = 'arrow';
   let leaving = 0;
@@ -71,7 +71,7 @@
     queue.push({ t, type: 'leave' });
     layer.style.display = 'none';
   }
-  /** Passage entre la page et un contenu intégré : l'autre côté doit prendre le relais, sinon la souris est partie. */
+  /** Moving between the page and an embedded frame: the other side must take over, otherwise the mouse has left. */
   function leaveUnlessTaken(t) {
     if (!relayed) { leave(t); watch.askFrames(); return; }
     clearTimeout(leaving);
@@ -86,11 +86,11 @@
     queue.push({ t, type, x: x / innerWidth, y: y / innerHeight, pressed, kind });
     show(x, y, kind, pressed);
     if (type === 'down') burst.animate([{ opacity: 1, scale: 0.7 }, { opacity: 1, scale: 1.2, offset: 0.5 }, { opacity: 0, scale: 1.2 }], 280);
-    // Un clic peut quitter la page aussitôt : il part sans attendre.
+    // A click can leave the page at once: send it without waiting.
     if (type === 'down' || type === 'up') flush();
   }
 
-  // Coin de la page dans la fenêtre du navigateur, mesuré à chaque relevé de la page elle-même.
+  // Corner of the page in the browser window, measured on every event of the page itself.
   const density = devicePixelRatio / startZoom;
   const zoom = () => devicePixelRatio / density;
   let corner = null;
@@ -108,16 +108,16 @@
     relayed = true;
     if (event.type === 'hello') return;
     if (event.type === 'key') { queue.push(event); return; }
-    // Les horloges de deux documents peuvent différer d'une ou deux millisecondes.
+    // The clocks of two documents can differ by a millisecond or two.
     if (event.t < seenAt - 4) return;
     if (event.type === 'out') { leaveUnlessTaken(event.t); return; }
-    // Pas encore de mesure : la page occupe le bas de la fenêtre.
+    // Not measured yet: the page takes up the bottom of the window.
     const from = corner ?? { x: (outerWidth - innerWidth * zoom()) / 2, y: outerHeight - innerHeight * zoom() };
     place(event, (event.sx - from.x) / zoom(), (event.sy - from.y) / zoom());
   }
 
   const timer = setInterval(flush, 100);
-  // Marque le départ : si le suivi ne reprend pas, le curseur s'efface à partir d'ici.
+  // Marks the departure: if tracking does not come back, the cursor disappears from here on.
   const onHide = () => { queue.push({ t: watch.now(), type: 'away' }); flush(); };
   const listeners = [['pagehide', onHide], ['toggle', onToggle], ['fullscreenchange', raise]];
   for (const [name, handler] of listeners) addEventListener(name, handler, { capture: true });
@@ -140,6 +140,6 @@
   window.__clicgloveStop = stop;
 
   raise();
-  // Après un changement de page, le curseur réapparaît où il était.
+  // After a page change, the cursor reappears where it was.
   if (from) show(from.x * innerWidth, from.y * innerHeight, from.kind, false);
 })();

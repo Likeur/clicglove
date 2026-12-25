@@ -1,12 +1,12 @@
-// Zoom calculé après coup, à partir des relevés de souris. Le curseur, lui, est déjà dans l'image.
-// Transposé de ZoomDirector.swift : mêmes ressorts, mêmes durées.
+// Zoom computed afterwards from the mouse events. The cursor itself is already in the picture.
+// Ported from ZoomDirector.swift: same springs, same durations.
 
 const HOLD = 2.5;
 const LEAD = 0.35;
 const CALM = 0.5;
-// On connaît la suite : la caméra part un peu avant la souris.
+// We know what comes next: the camera leaves slightly ahead of the mouse.
 const AHEAD = 0.2;
-// Place gardée autour de la pointe, en fraction de la page : le dessin s'étend en bas à droite.
+// Room kept around the tip, as a fraction of the page: the drawing extends to the bottom right.
 const ROOM = { before: 0.015, right: 0.035, below: 0.07 };
 const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
 
@@ -22,7 +22,7 @@ class Spring {
   snap(target) { this.value = target; this.velocity = 0; }
 }
 
-/** Périodes zoomées : un clic ouvre, un glissement ou une frappe prolonge. */
+/** Zoomed periods: a click opens one, a drag or a key press extends it. */
 export function zoomRanges(pointer, duration) {
   const ranges = [];
   let open = null;
@@ -47,7 +47,7 @@ export function zoomRanges(pointer, duration) {
   return merged.map(({ start, end }) => ({ start, end: Math.min(end, duration) })).filter((r) => r.end - r.start >= 0.3);
 }
 
-/** À interroger image par image, dans l'ordre du temps. `zooms` : périodes avec leur grossissement. */
+/** To be queried frame by frame, in time order. `zooms`: periods with their zoom level. */
 export class Scene {
   constructor(pointer, zooms) {
     this.moves = pointer.filter((event) => event.type !== 'key' && event.type !== 'away');
@@ -67,7 +67,7 @@ export class Scene {
     const from = this.moves[index];
     if (!from || from.type === 'leave' || from.type === 'lost') return null;
     const to = this.moves[index + 1];
-    // Entre deux relevés proches on interpole ; sinon la souris était immobile.
+    // Interpolate between two close events; otherwise the mouse was still.
     if (to && to.type === 'move' && to.time - from.time < 0.1) {
       const part = (time - from.time) / Math.max(to.time - from.time, 1e-6);
       return { ...from, x: from.x + (to.x - from.x) * part, y: from.y + (to.y - from.y) * part };
@@ -75,7 +75,7 @@ export class Scene {
     return from;
   }
 
-  /** Souris sortie de la page : on garde sa dernière place. Jamais vue, ou suivi perdu : le centre. */
+  /** Mouse outside the page: keep its last position. Never seen, or tracking lost: the center. */
   lastSeen() {
     for (let index = this.index.now; index >= 0; index -= 1) {
       const event = this.moves[index];
@@ -85,7 +85,7 @@ export class Scene {
     return { x: 0.5, y: 0.5 };
   }
 
-  /** `dt` : temps écoulé dans la vidéo finale, qui continue à travers une coupe. */
+  /** `dt`: time elapsed in the final video, which runs on across a cut. */
   step(time, dt) {
     const pointer = this.pointerAt(time);
     const target = this.pointerAt(time + AHEAD, 'ahead') ?? pointer ?? this.lastSeen();
@@ -114,7 +114,7 @@ export class Scene {
     };
   }
 
-  /** Si la souris va plus vite que la caméra, le cadre l'accompagne : elle ne sort jamais de la vue. */
+  /** If the mouse outruns the camera, the frame goes along: it never leaves the view. */
   keepInside(pointer, zoom) {
     const half = 0.5 / zoom;
     const keep = (spring, position, after) => {
@@ -138,7 +138,7 @@ export class Scene {
   }
 }
 
-/** Cadrage de chaque image de la vidéo finale. Calculé d'un bloc : on peut ensuite sauter n'importe où. */
+/** Framing of every frame of the final video. Computed in one go, so any frame can be reached afterwards. */
 export function cameraPath(pointer, zooms, times, fps) {
   const scene = new Scene(pointer, zooms);
   const values = new Float32Array(times.length * 3);

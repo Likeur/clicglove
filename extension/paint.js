@@ -1,4 +1,4 @@
-// Dessine une image de la vidéo finale. L'aperçu et l'export passent tous les deux par ici.
+// Draws one frame of the final video. The preview and the export both go through here.
 import { fillBackdrop } from './backdrop.js';
 
 const even = (value) => Math.max(2, Math.round(value / 2) * 2);
@@ -25,7 +25,7 @@ export class Painter {
     this.decor = new OffscreenCanvas(1, 1).getContext('2d', { alpha: false });
   }
 
-  /** `screen` et `face` : { width, height, draw(context, x, y, w, h) }, ou `null`. `place` : voir layout.js. */
+  /** `screen` and `face`: { width, height, draw(context, x, y, w, h) }, or `null`. `place`: see layout.js. */
   paint({ screen, face, view, place, backdrop }) {
     const { context } = this;
     const { width, height } = context.canvas;
@@ -49,7 +49,7 @@ export class Painter {
     if (face && camera.alpha > 0.002) drawCamera(context, face, camera, height);
   }
 
-  /** Fond et ombre de l'écran, redessinés seulement quand ils changent. */
+  /** Backdrop and screen shadow, redrawn only when they change. */
   prepare(width, height, box, backdrop) {
     const key = [width, height, backdrop, ...Object.values(box)].join();
     if (key === this.key) return;
@@ -65,7 +65,7 @@ export class Painter {
   }
 }
 
-/** Caméra en miroir, recadrée au centre, avec son liseré et son ombre. */
+/** Mirrored camera, cropped to the center, with its border and shadow. */
 function drawCamera(context, image, camera, height) {
   const [x, y, w, h, corner, border] = ['x', 'y', 'w', 'h', 'corner', 'border'].map((name) => camera[name] * height);
   context.save();

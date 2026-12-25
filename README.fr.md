@@ -10,7 +10,9 @@ Une extension Chrome qui filme un onglet et en fait une démo : elle zoome sur t
 
 1. Télécharge ce dépôt, ouvre `chrome://extensions` et active le mode développeur.
 2. Clique sur « Charger l'extension non empaquetée », puis choisis le dossier `extension/`.
-3. Sur un site, clique sur l'icône, choisis caméra et micro, puis « Filmer cet onglet ». Reclique sur l'icône pour arrêter.
+3. Sur un site, clique sur l'icône, choisis caméra et micro, puis « Filmer cet onglet ». Reclique sur l'icône pour mettre en pause, reprendre ou arrêter.
+
+Raccourcis pendant l'enregistrement : `Alt+Maj+P` met en pause et reprend, `Alt+Maj+S` arrête (`⌥⇧P` et `⌥⇧S` sur Mac). Ils se changent dans `chrome://extensions/shortcuts`. Rien n'est filmé en pause, et l'éditeur commence un nouveau plan à chaque reprise.
 
 ## Montage
 
@@ -35,7 +37,7 @@ L'éditeur s'ouvre à la fin de l'enregistrement et retient ton travail.
 
 ## Développement
 
-Il n'y a rien à compiler : `extension/` est l'extension. Les commentaires du code sont en français.
+Il n'y a rien à compiler : `extension/` est l'extension. Les commentaires du code sont en anglais.
 
 - `npm install`, puis `npm test`. Les tests pilotent un vrai Chromium ; `CHROME=/chemin/vers/chrome` en choisit un autre.
 - `npm run pack` crée dans `dist/` le paquet pour le Chrome Web Store.

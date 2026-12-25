@@ -1,4 +1,4 @@
-// Choix de l'utilisateur, partagés par les pages de l'extension.
+// User choices, shared by the extension's pages.
 const KEY = 'reglages';
 export const settings = () => ({ camera: false, mic: false, cameraId: '', micId: '', fps: 60, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') });
 export const change = (values) => localStorage.setItem(KEY, JSON.stringify({ ...settings(), ...values }));

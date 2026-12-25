@@ -10,7 +10,9 @@ A Chrome extension that records a tab and turns it into a demo: it zooms in on y
 
 1. Download this repository, open `chrome://extensions` and turn on developer mode.
 2. Click “Load unpacked” and choose the `extension/` folder.
-3. On any website, click the icon, choose camera and microphone, then “Record this tab”. Click the icon again to stop.
+3. On any website, click the icon, choose camera and microphone, then “Record this tab”. Click the icon again to pause, resume or stop.
+
+Shortcuts while recording: `Alt+Shift+P` pauses and resumes, `Alt+Shift+S` stops (`⌥⇧P` and `⌥⇧S` on a Mac). Change them in `chrome://extensions/shortcuts`. Nothing is recorded during a pause, and the editor starts a new clip each time you resume.
 
 ## Editing
 
@@ -35,7 +37,7 @@ The editor opens when recording stops and remembers your work.
 
 ## Development
 
-There is no build step: `extension/` is the extension. Comments in the code are in French.
+There is no build step: `extension/` is the extension.
 
 - `npm install`, then `npm test`. The tests drive a real Chromium; `CHROME=/path/to/chrome` chooses another one.
 - `npm run pack` creates the Chrome Web Store package in `dist/`.
